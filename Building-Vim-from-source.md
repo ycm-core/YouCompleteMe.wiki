@@ -1,0 +1,21 @@
+Compiling Vim from source is actually not that difficult. Here's what you should do:
+
+1.  First, install all the prerequisite libraries. For a Debian-like Linux distribution like Ubuntu, that would be the following:
+
+        sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
+        libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
+        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev
+
+2. Then get the Vim source code. You'll need to have Mercurial installed. You can get it with `sudo apt-get install mercurial` on a Debian-like distro. Getting the source is easy:
+
+        cd ~
+        hg clone https://code.google.com/p/vim/
+        cd vim
+        ./configure --with-features=huge \
+                    --enable-rubyinterp \
+                    --enable-pythoninterp \
+                    --enable-perlinterp \
+                    --enable-gui=gtk2 --enable-cscope --prefix=/usr
+        make VIMRUNTIMEDIR=/usr/share/vim/vim73
+
+These `configure` and `make` calls assume a Debian-like distro where Vim's runtime files directory is placed in `/usr/share/vim/vim73/`, which is not Vim's default. Same thing goes for `--prefix=/usr` in the `configure` call. Those values may need to be different with a Linux distro that is not based on Debian. In such a case, try to remove the `--prefix` variable in the `configure` call and the `VIMRUNTIMEDIR` in the `make` call (in other words, go with the defaults).
