@@ -26,6 +26,6 @@ If you get stuck, here's some [other useful information on building Vim](http://
 
 After you've built Vim, just dump the resulting binary (it's `~/vim/src/vim` in the above example) somewhere on your PATH before the system one. For instance, put it in `~/bin` and then prepend that to your `$PATH` variable in your `.bashrc` with `export PATH=$HOME/bin:$PATH`. 
 
-If you also invoke Vim through some of the it's other names like `gvim`, `gvimdiff`, `vimdiff`, `vi` etc, then just create symlinks in `~/bin` to `vim`. For instance, run `ln -s ~/bin/vim ~/bin/gvim` to make sure that calling `gvim` executes your new Vim binary.
+If you also invoke Vim through some of its other names like `gvim`, `gvimdiff`, `vimdiff`, `vi` etc, then just create symlinks in `~/bin` to `vim`. For instance, run `ln -s ~/bin/vim ~/bin/gvim` to make sure that calling `gvim` executes your new Vim binary.
 
 Double check that you are in fact running the new Vim binary by looking at the output of `vim --version`.
