@@ -1,12 +1,12 @@
 Compiling Vim from source is actually not that difficult. Here's what you should do:
 
-1.  First, install all the prerequisite libraries. For a Debian-like Linux distribution like Ubuntu, that would be the following:
+1.  First, install all the prerequisite libraries, including Mercurial. For a Debian-like Linux distribution like Ubuntu, that would be the following:
 
         sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
-        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev
+        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial
 
-2. Then get the Vim source code. You'll need to have Mercurial installed. You can get it with `sudo apt-get install mercurial` on a Debian-like distro. Getting the source is easy:
+2. Once everything is installed, getting the source is easy:
 
         cd ~
         hg clone https://code.google.com/p/vim/
