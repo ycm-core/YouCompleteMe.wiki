@@ -4,7 +4,7 @@ Compiling Vim from source is actually not that difficult. Here's what you should
 
         sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
-        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial
+        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial vim
 
 2. Once everything is installed, getting the source is easy:
 
@@ -19,6 +19,9 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         make VIMRUNTIMEDIR=/usr/share/vim/vim73
 
 **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing `--enable-gui=gtk2` to `--enable-gui=gnome2`**
+
+**If you don't get python working add to configure
+`--with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu/ \`**
 
 These `configure` and `make` calls assume a Debian-like distro where Vim's runtime files directory is placed in `/usr/share/vim/vim73/`, which is not Vim's default. Same thing goes for `--prefix=/usr` in the `configure` call. Those values may need to be different with a Linux distro that is not based on Debian. In such a case, try to remove the `--prefix` variable in the `configure` call and the `VIMRUNTIMEDIR` in the `make` call (in other words, go with the defaults).
 
