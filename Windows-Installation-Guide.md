@@ -18,6 +18,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 9. Open the SLN file, change to Release mode and build **just** the `ycm_core` project. You'll probably see tons of warnings during the build; ignore them. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder.
     * You can also build it from the command line with `msbuild`:
     `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
+10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteme\python`
     
 
 If you want semantic support for C-family languages, then you'll probably have to compile LLVM+Clang. See the main Installation Guide in YCM's README on the correct flags for cmake when you want clang support compiled in.   
