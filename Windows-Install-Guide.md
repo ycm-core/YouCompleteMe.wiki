@@ -1,0 +1,26 @@
+Please note that there is **no official YCM support for Windows**, so don't complain if these instructions don't work for you. You are encouraged to improve this Wiki page and send pull requests that improve Windows support, but **DON'T** create issues on the tracker asking for Windows-related code changes or docs.
+
+Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
+
+Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **without** semantic support for C-family languages.
+
+1. Install [Visual Studio 2012 Express for Windows Desktop][vse].
+2. [Download Python 2.7 x86-64 for Windows][python-dl].
+3. Compile own copy of Vim so it meets YCM's minimum Vim version requirement (which is Vim 7.3.584); see the [relevant Vim docs][vim-msvc] for more details. Compile Vim for `x86-64`.
+4. [Install CMake][cmake].
+5. [Install Vundle][vundle-win].
+6. Install YCM with Vundle.
+7. Create a build directory and `cd` into it.
+8. Run `cmake -G "Visual Studio 11" . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`
+    * If it fails by saying that Python could not be found, then do the following:
+        1. Delete _everything_ in your build directory first.
+        2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.  
+9. Open the SLN file, change to Release mode and build **just** the `ycm_core` project. 
+
+If you want semantic support for C-family languages, then you'll probably have to compile LLVM+Clang. See the main Installation Guide in YCM's README on the correct flags for cmake when you want clang support compiled in.   
+
+[vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
+[vim-msvc]: https://code.google.com/p/vim/source/browse/src/INSTALLpc.txt
+[python-dl]: http://www.python.org/getit/
+[vundle-win]: https://github.com/gmarik/vundle/wiki/Vundle-for-Windows
+[cmake]: http://www.cmake.org/cmake/resources/software.html
