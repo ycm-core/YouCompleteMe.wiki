@@ -11,7 +11,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 5. [Install Vundle][vundle-win].
 6. Install YCM with Vundle.
 7. Create a build directory and `cd` into it.
-8. Run `cmake -G "Visual Studio 11" . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`
+8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`
     * If it fails by saying that Python could not be found, then do the following:
         1. Delete _everything_ in your build directory first.
         2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.  
