@@ -16,6 +16,9 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
         1. Delete _everything_ in your build directory first.
         2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.  
 9. Open the SLN file, change to Release mode and build **just** the `ycm_core` project. You'll probably see tons of warnings during the build; ignore them. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder.
+    * You can also build it from the command line with `msbuild`:
+    `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
+    
 
 If you want semantic support for C-family languages, then you'll probably have to compile LLVM+Clang. See the main Installation Guide in YCM's README on the correct flags for cmake when you want clang support compiled in.   
 
