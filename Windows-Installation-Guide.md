@@ -14,14 +14,23 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`
     * If it fails by saying that Python could not be found, then do the following:
         1. Delete _everything_ in your build directory first.
-        2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.  
+        2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.
 9. Open the SLN file, change to Release mode and build **just** the `ycm_core` project. You'll probably see tons of warnings during the build; ignore them. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder.
     * You can also build it from the command line with `msbuild`:
     `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
-10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteme\python`
-    
+10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteme\python` if it's not there already.
 
-If you want semantic support for C-family languages, then you'll probably have to compile LLVM+Clang. See the main Installation Guide in YCM's README on the correct flags for cmake when you want clang support compiled in.   
+
+If you want semantic support for C-family languages, then you'll probably have to compile LLVM+Clang. See the main Installation Guide in YCM's README on the correct flags for cmake when you want clang support compiled in.
+
+Note that Clang's support for Windows is still very experimental; if you try to
+enable C-family semantic support in YCM using a libclang you compiled yourself
+(or got somewhere else, doesn't matter), it's possible you'll have Vim locking
+up and/or crashing on some C/C++/Objective-C files. If this happens, try to
+compile your file with the raw `clang` binary, using the same flags that YCM is
+giving libclang (you can see those by calling `:YcmDebugInfo` with your file as
+the active buffer). If clang fails to compile the file, you've encountered a
+clang issue, not a YCM one.
 
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
 [vim-msvc]: https://code.google.com/p/vim/source/browse/src/INSTALLpc.txt
