@@ -6,7 +6,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 
 1. Install [Visual Studio 2012 Express for Windows Desktop][vse].
 2. [Download Python 2.7 x86-64 for Windows][python-dl].
-3. Compile own copy of Vim so it meets YCM's minimum Vim version requirement (which is Vim 7.3.584); see the [relevant Vim docs][vim-msvc] for more details. Compile Vim for `x86-64`. **IMPORTANT:** You need to have a 64-bit build of Vim for this to work. [Haroogan][x64vim] has 64-bit builds for patch level 7.3.761 that are confirmed working.
+3. Compile own copy of Vim so it meets YCM's minimum Vim version requirement (which is Vim 7.3.584); see the [relevant Vim docs][vim-msvc] for more details. Compile Vim for `x86-64`. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds for patch level 7.3.761 that are confirmed working.
 4. [Install CMake][cmake].
 5. [Install Vundle][vundle-win].
 6. Install YCM with Vundle.
@@ -15,7 +15,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
     * If it fails by saying that Python could not be found, then do the following:
         1. Delete _everything_ in your build directory first.
         2. Use the above cmake command, but add the following two flags after the "Visual Studio 11" part: `-DPYTHON_INCLUDE_DIR=C:/Python27/include -DPYTHON_LIBRARY=C:/Windows/System32/python27.dll`. You may need to change those paths, depending on what Python architecture you installed. You'll possibly want to change `System32` to `SysWOW64` if you installed Python 2.7 x86.
-9. Open the SLN file in VS2012, change to Release mode (Build -> Config Manager -> Active Solution Config on VS2012) and build **just** the `ycm_core` project by right clicking on it in the Solution Explorer and choosing `Project Only -> Build Only ycm_code`. You'll probably see tons of warnings during the build; ignore them. If you get the error about `..\BoostParts\Release\BoostParts.lib` missing, build `BoostParts` first using the same right click menu, then build `ycm_core` again. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder. 
+9. Open the SLN file in VS2012, change to Release mode (Build -> Config Manager -> Active Solution Config on VS2012) and build **just** the `ycm_core` project by right clicking on it in the Solution Explorer and choosing `Project Only -> Build Only ycm_core`. You'll probably see tons of warnings during the build; ignore them. If you get the error about `..\BoostParts\Release\BoostParts.lib` missing, build `BoostParts` first using the same right click menu, then build `ycm_core` again. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder. 
     * You can also build it from the command line with `msbuild`:
     `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
 10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteme\python` if it's not there already.
