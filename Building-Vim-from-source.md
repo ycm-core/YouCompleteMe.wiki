@@ -11,6 +11,10 @@ Compiling Vim from source is actually not that difficult. Here's what you should
      
         sudo apt-get remove vim vim-runtime gvim   
 
+  On Ubuntu 12.04.2 you probably have to remove these packages as well:
+
+        sudo apt-get remove vim-tiny vim-common
+
 3. Once everything is installed, getting the source is easy:
 
         cd ~
@@ -23,7 +27,6 @@ Compiling Vim from source is actually not that difficult. Here's what you should
                     --enable-gui=gtk2 --enable-cscope --prefix=/usr
         make VIMRUNTIMEDIR=/usr/share/vim/vim73
         sudo make install
-
 
 **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing `--enable-gui=gtk2` to `--enable-gui=gnome2`**
 
