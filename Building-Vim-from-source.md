@@ -28,6 +28,12 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         make VIMRUNTIMEDIR=/usr/share/vim/vim73
         sudo make install
 
+  If you want to be able to easily uninstall the package use checkinstall instead of "sudo make install"
+
+        sudo apt-get install checkinstall
+        cd vim
+        sudo checkinstall
+
 **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing `--enable-gui=gtk2` to `--enable-gui=gnome2`**
 
 **You may need to add `--with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu/` to the `configure` call.**
