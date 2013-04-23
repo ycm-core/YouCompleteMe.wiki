@@ -7,9 +7,9 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial
 
-2. Remove vim if you have it already. 
-     
-        sudo apt-get remove vim vim-runtime gvim   
+2. Remove vim if you have it already.
+
+        sudo apt-get remove vim vim-runtime gvim
 
   On Ubuntu 12.04.2 you probably have to remove these packages as well:
 
@@ -34,6 +34,8 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         cd vim
         sudo checkinstall
 
+4. Double check that you are in fact running the new Vim binary by looking at the output of `vim --version`.
+
 **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing `--enable-gui=gtk2` to `--enable-gui=gnome2`**
 
 **You may need to add `--with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu/` to the `configure` call.**
@@ -42,4 +44,3 @@ These `configure` and `make` calls assume a Debian-like distro where Vim's runti
 
 If you get stuck, here's some [other useful information on building Vim](http://vim.wikia.com/wiki/Building_Vim).
 
-Double check that you are in fact running the new Vim binary by looking at the output of `vim --version`.
