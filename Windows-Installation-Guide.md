@@ -2,6 +2,8 @@ Please note that there is **no official YCM support for Windows**, so don't comp
 
 Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
 
+# Instructions for 64-bit
+
 Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **without** semantic support for C-family languages.
 
 1. Install [Visual Studio 2012 Express for Windows Desktop][vse].
@@ -32,9 +34,24 @@ giving libclang (you can see those by calling `:YcmDebugInfo` with your file as
 the active buffer). If clang fails to compile the file, you've encountered a
 clang issue, not a YCM one.
 
+# Instructions for 32-bit
+
+You will need Visual Studio Express installed, or you can also install the Windows SDK, which is free from Microsoft's website.  These instructions are mostly minor modifications to the more detailed 64-bit instructions, but for brevity the instructions are as follows:
+
+1. The [Cream][cream] distribution contains 32-bit installers of Vim with the latest patches.  YCM requires at least 7.3.584 installed.
+2. You will need 32-bit versions of Python, CMake.  If you have use [Chocolatey][chocolatey], you can `cinst python.x86` and `cinst cmake`.
+3. Install YCM with Pathogen/Vundle/etc.
+4. Open a command prompt with the SDK utilities included in the PATH.
+5. `cd path\to\ycm`
+6. `cmake -G "Visual Studio 11" cpp`
+7. `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
+8. `copy ycm\Release\ycm_core.pyd python`
+
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
 [vim-msvc]: https://code.google.com/p/vim/source/browse/src/INSTALLpc.txt
 [python-dl]: http://www.python.org/getit/
 [vundle-win]: https://github.com/gmarik/vundle/wiki/Vundle-for-Windows
 [cmake]: http://www.cmake.org/cmake/resources/software.html
 [x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/wiki/Home
+[cream]: http://sourceforge.net/projects/cream/files/Vim/
+[chocolatey]: http://chocolately.org
