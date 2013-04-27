@@ -36,12 +36,12 @@ clang issue, not a YCM one.
 
 # Instructions for 32-bit
 
-You will need Visual Studio Express installed, or you can also install the Windows SDK, which is free from Microsoft's website.  These instructions are mostly minor modifications to the more detailed 64-bit instructions, but for brevity the instructions are as follows:
+You will need [Visual Studio Express][vse] installed, or you can also install the [Windows SDK][winsdk], which are the command-line only tools.  These instructions are mostly minor modifications to the more detailed 64-bit instructions above, but for brevity here they are as follows:
 
-1. The [Cream][cream] distribution contains 32-bit installers of Vim with the latest patches.  YCM requires at least 7.3.584 installed.
-2. You will need 32-bit versions of Python, CMake.  If you have use [Chocolatey][chocolatey], you can `cinst python.x86` and `cinst cmake`.
+1. Install the latest version of [Cream][cream].  This distribution contains 32-bit installers of Vim with the latest patches and is updated regularly.  YCM requires at least 7.3.584 installed.
+2. You will need 32-bit versions of Python and CMake.  If you have [Chocolatey][chocolatey], you can `cinst python.x86` and `cinst cmake`, otherwise you will need to install these manually.
 3. Install YCM with Pathogen/Vundle/etc.
-4. Open a command prompt with the SDK utilities included in the PATH.
+4. Open a command prompt with the SDK utilities included in the PATH (e.g. msbuild.exe is in the %PATH%).
 5. `cd path\to\ycm`
 6. `cmake -G "Visual Studio 11" cpp`
 7. `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
@@ -55,3 +55,4 @@ You will need Visual Studio Express installed, or you can also install the Windo
 [x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/wiki/Home
 [cream]: http://sourceforge.net/projects/cream/files/Vim/
 [chocolatey]: http://chocolately.org
+[winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
