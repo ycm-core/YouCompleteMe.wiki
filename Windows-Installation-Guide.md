@@ -52,7 +52,7 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 [python-dl]: http://www.python.org/getit/
 [vundle-win]: https://github.com/gmarik/vundle/wiki/Vundle-for-Windows
 [cmake]: http://www.cmake.org/cmake/resources/software.html
-[x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/wiki/Home
+[x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/downloads
 [cream]: http://sourceforge.net/projects/cream/files/Vim/
 [chocolatey]: http://chocolately.org
 [winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
