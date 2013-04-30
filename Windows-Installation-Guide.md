@@ -45,15 +45,14 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 5. Install [Vundle][vundle-win].
 6. Install YouCompleteMe using Vundle.
 8. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
-
-    > `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
-    > `add_definitions(-DBOOST_PYTHON_SOURCE)`  
-    > `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
-    > `add_definitions(-DMS_WIN64)`  
-9. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:
-    > `// namespace boost {`  
-    > `// void tss_cleanup_implemented() {}`  
-    > `// };`
+    `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
+    `add_definitions(-DBOOST_PYTHON_SOURCE)`  
+    `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
+    `add_definitions(-DMS_WIN64)`  
+9. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:  
+    `// namespace boost {`  
+    `// void tss_cleanup_implemented() {}`  
+    `// };`
 7. Create a `build` directory and `cd` into it.
 10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\.vim\bundle\YouCompleteMe\cpp`
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
