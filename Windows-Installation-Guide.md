@@ -2,7 +2,7 @@ Please note that there is **no official YCM support for Windows**, so don't comp
 
 Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
 
-# Instructions for 64-bit
+# Instructions for 64-bit using Visual Studio 2012 Express
 
 Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **without** semantic support for C-family languages.
 
@@ -33,6 +33,31 @@ compile your file with the raw `clang` binary, using the same flags that YCM is
 giving libclang (you can see those by calling `:YcmDebugInfo` with your file as
 the active buffer). If clang fails to compile the file, you've encountered a
 clang issue, not a YCM one.
+
+# Instructions for 64-bit using MinGW64
+
+Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.
+
+1. Download the -win64 version of [MinGW64][mingw64]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
+2. Install [Python 2.7 x86-64 for Windows][python-dl].
+3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds for patch level 7.3.761 that are confirmed working.
+4. Install [CMake][cmake].
+5. Install [Vundle][vundle-win].
+6. Install YouCompleteMe using Vundle.
+8. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
+
+    > `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
+    > `add_definitions(-DBOOST_PYTHON_SOURCE)`  
+    > `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
+    > `add_definitions(-DMS_WIN64)`  
+9. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:
+    > `// namespace boost {`  
+    > `// void tss_cleanup_implemented() {}`  
+    > `// };`
+7. Create a `build` directory and `cd` into it.
+10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\.vim\bundle\YouCompleteMe\cpp`
+11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
+12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\.vim\bundle\YouCompleteMe\python`
 
 # Instructions for 32-bit
 
@@ -79,3 +104,4 @@ So, think twice if you are willing to use Clang completer on Windows. It does wo
 [chocolatey]: http://chocolately.org
 [winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
 [clang]: http://clang.llvm.org/get_started.html
+[mingw64]: http://iweb.dl.sourceforge.net/project/mingw-w64/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.8-release/
