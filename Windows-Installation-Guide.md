@@ -20,7 +20,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 9. Open the SLN file in VS2012, change to Release mode (`Build -> Config Manager -> Active Solution Config -> Release` in VS2012) and build **just** the `ycm_core` project by right clicking on it in the Solution Explorer and choosing `Project Only -> Build Only ycm_core`. You'll probably see tons of warnings during the build; ignore them. If you get the error about `..\BoostParts\Release\BoostParts.lib` missing, build `BoostParts` first using the same right click menu, then build `ycm_core` again. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder. 
     * You can also build it from the command line with `msbuild` (Normally located in `C:\Windows\Microsoft.NET\Framework64\v4.0.xxxxx`):
     `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
-10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteme\python` if it's not there already.
+10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteMe\python` if it's not there already.
 
 
 If you want semantic support for C-family languages, look for instructions below.
@@ -87,9 +87,9 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
 7. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\.vim\bundle\YouCompleteme\python``.
 
-**Note** that entire Clang support for Windows is still not finished. Actually, if you will try to compile a file with a `clang.exe` from `C:\build\bin\Release` folder you probably will see an error. Thats because Clang tries to find a Microsoft `link.exe` and on most systems its not in PATH. You can fix this error by using GNU `ld` by passing `-target i686-pc-mingw32` option to `clang`. Also Clang currently cant properly parse MSVC headers which results in errors like `intrin.h:774:27: error: expected unqualified-id __MACHINEX86X_X64(__m128i _mm_shufflehi_epi16(__m128i,int))`. Currently there is not much that you can do about this errors.
+**Note** that entire Clang support for Windows is still not finished. Actually, if you will try to compile a file with a `clang.exe` from `C:\build\bin\Release` folder you probably will see an error. That's because Clang tries to find a Microsoft `link.exe` and on most systems its not in PATH. You can fix this error by using GNU `ld` by passing `-target i686-pc-mingw32` option to `clang`. Also Clang currently cant properly parse MSVC headers which results in errors like `intrin.h:774:27: error: expected unqualified-id __MACHINEX86X_X64(__m128i _mm_shufflehi_epi16(__m128i,int))`. Currently there is not much that you can do about this errors.
 
-Fortunately, this problems doesnt affect auto-complete functions of Clang, they are working fine, but performace is actually pretty poor. The issues, however, affect clang syntax checking. Most probably you will not get a correct syntax checking for a large projects like YCM due to inability to parse MSVC headers and will get things like `too many errors emitted, stopping now`.
+Fortunately, this problems doesn't affect auto-complete functions of Clang, they are working fine, but performance is actually pretty poor. The issues, however, affect clang syntax checking. Most probably you will not get a correct syntax checking for a large projects like YCM due to inability to parse MSVC headers and will get things like `too many errors emitted, stopping now`.
 
 So, think twice if you are willing to use Clang completer on Windows. It does work, but it's far from stable and all problems are on Clang side, not YCM.
 
@@ -100,7 +100,7 @@ So, think twice if you are willing to use Clang completer on Windows. It does wo
 [cmake]: http://www.cmake.org/cmake/resources/software.html
 [x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/downloads
 [cream]: http://sourceforge.net/projects/cream/files/Vim/
-[chocolatey]: http://chocolately.org
+[chocolatey]: http://chocolatey.org
 [winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
 [clang]: http://clang.llvm.org/get_started.html
 [mingw64]: http://iweb.dl.sourceforge.net/project/mingw-w64/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.8-release/
