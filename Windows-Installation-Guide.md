@@ -62,8 +62,8 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\.vim\bundle\YouCompleteMe\python`
 
-# Instructions for Cygwin
-
+# Instructions for Cygwin (non-clang)
+Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
 0. Compile VIM (might not be necessary if the cygwin Vim version is greater than 7.3.538): https://gist.github.com/saamalik/5808448
 1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, and *CMake*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
 2. cd ~/.vim/bundle/YouCompleteMe
@@ -74,6 +74,7 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 7. cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll # notice the extension rename
 8. ln -s ycm_core.dll ycm_core.pyd # YouCompleteMe pre-checks for either a ycm_core.so (linux/mac) or ycm_core.pyd (windows) file.  the cygwin python imports dll, pyc, and py extensions (NOT pyd). It would be great if Valloric adds dll as a valid ycm_core extension.
 
+I've uploaded my compiled version to (2013-06-18): https://github.com/saamalik/dotvim/tree/master/windows_binaries
 
 # Instructions for 32-bit
 
