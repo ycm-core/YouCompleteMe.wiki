@@ -67,13 +67,13 @@ Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloa
 
 0. Compile VIM (might not be necessary if the cygwin Vim version is greater than 7.3.538): https://gist.github.com/saamalik/5808448
 1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, and *CMake*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
-2. cd ~/.vim/bundle/YouCompleteMe
-3. mkdir build_cygwin && cd build_cygwin
-4.  cmake -G "Unix Makefiles" . ../cpp # ignore the legacy cygwin error bla bla bla
-5. make ycm_core
-6. cd ~/.vim/bundle/YouCompleteMe/python/
-7. cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll # notice the extension rename
-8. ln -s ycm_core.dll ycm_core.pyd # YouCompleteMe pre-checks for either a ycm_core.so (linux/mac) or ycm_core.pyd (windows) file.  the cygwin python imports dll, pyc, and py extensions (NOT pyd). It would be great if Valloric adds dll as a valid ycm_core extension.
+2. `cd ~/.vim/bundle/YouCompleteMe`
+3. `mkdir build_cygwin && cd build_cygwin`
+4. `cmake -G "Unix Makefiles" . ../cpp` # ignore the legacy cygwin error bla bla bla
+5. `make ycm_core`
+6. `cd ~/.vim/bundle/YouCompleteMe/python/`
+7. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll` # notice the extension rename
+8. `ln -s ycm_core.dll ycm_core.pyd` # YouCompleteMe pre-checks for either a ycm_core.so (linux/mac) or ycm_core.pyd (windows) file.  the cygwin python imports dll, pyc, and py extensions (NOT pyd). It would be great if Valloric adds dll as a valid ycm_core extension.
 
 I've uploaded my compiled version to (2013-06-18): https://github.com/saamalik/dotvim/tree/master/windows_binaries
 
