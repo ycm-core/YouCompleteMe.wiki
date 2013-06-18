@@ -64,6 +64,7 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 
 # Instructions for Cygwin (non-clang)
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
+
 0. Compile VIM (might not be necessary if the cygwin Vim version is greater than 7.3.538): https://gist.github.com/saamalik/5808448
 1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, and *CMake*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
 2. cd ~/.vim/bundle/YouCompleteMe
