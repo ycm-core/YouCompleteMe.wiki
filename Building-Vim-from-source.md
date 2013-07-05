@@ -28,6 +28,12 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         make VIMRUNTIMEDIR=/usr/share/vim/vim73
         sudo make install
 
+  You may also with to add 
+
+        --enable-luainterp 
+
+  if you wish to support plugins that require Lua.
+
   If you want to be able to easily uninstall the package use `checkinstall` instead of `sudo make install`
 
         sudo apt-get install checkinstall
