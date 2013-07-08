@@ -28,7 +28,7 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         make VIMRUNTIMEDIR=/usr/share/vim/vim73
         sudo make install
 
-  You may also with to add 
+  You may also wish to add 
 
         --enable-luainterp 
 
