@@ -15,7 +15,7 @@ Compiling Vim from source is actually not that difficult. Here's what you should
 
         sudo apt-get remove vim-tiny vim-common vim-gui-common
 
-3. Once everything is installed, getting the source is easy:
+3. Once everything is installed, getting the source is easy. If you're not using vim 7.3, make sure to set the VIMRUNTIMEDIR variable correctly below (for instance, with vim 7.4a, use /usr/share/vim/vim74a): 
 
         cd ~
         hg clone https://code.google.com/p/vim/
