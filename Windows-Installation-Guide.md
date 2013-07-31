@@ -76,6 +76,26 @@ Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloa
 
 I've uploaded my compiled version to (2013-07-27): https://github.com/saamalik/dotvim/tree/master/windows/windows_binaries
 
+# Instructions for Cygwin (clang)
+Note: This is very naive manual, somebody should be able to do it better. I am writing it from my memory.
+
+Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python. Be sure that you are NOT using cygwin clang packages. You cannot use cygwin clang, because there is an old version of it. (you need at least version 3.2). Following note has been taken with clang 3.4.  
+1. Download and compile LLVM and clang and follow their manual http://clang.llvm.org/get_started.html  
+2. I was not able to finish `make` with LLVM/CLANG under the cygwin (with cmake generated Makefiles), but if you are, you should have clang installed in /usr/local/ directory.  
+If `make` fails for you too in the test phase (after message "Linking CXX executable ../../../../bin/c-index-test.exe" message), follow 3 else follow 6.  
+3. Copy llvm/include into the /usr/local/include  
+4. Copy llvm/tools/clang/ /usr/local/include  
+5. Copy directories {bin, include, lib, share} from your clang build directory into the /usr/local  
+6. Compile YCM:  
+   `cd ~/.vim/bundle/YouCompleteMe`  
+   `mkdir build_cygwin && cd build_cygwin`  
+   `cmake -G "Unix Makefiles" -DPATH_TO_LLVM_ROOT=/usr/local -DTEMP=/usr/local/bin/cygclang.dll . ../cpp`  
+   `make ycm_core`  
+7. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll` # notice the extension rename--cygwin python imports dll, pyc, and py extensions (NOT pyd)
+   
+
+
+
 # Instructions for 32-bit
 
 You will need [Visual Studio Express][vse] installed, or you can also install the [Windows SDK][winsdk], which are the command-line only tools.  These instructions are mostly minor modifications to the more detailed 64-bit instructions above, but for brevity here they are as follows:
