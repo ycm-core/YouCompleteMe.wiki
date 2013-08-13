@@ -74,7 +74,7 @@ Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloa
 6. `cd ~/.vim/bundle/YouCompleteMe/python/`
 7. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll` # notice the extension rename--cygwin python imports dll, pyc, and py extensions (NOT pyd)
 
-I've uploaded my compiled version to (2013-07-27): https://github.com/saamalik/dotvim/tree/master/windows/windows_binaries
+I've uploaded my compiled version to (2013-08-13): https://github.com/saamalik/dotvim/tree/master/windows/windows_binaries
 
 # Instructions for Cygwin (clang)
 Note: This is very naive manual, somebody should be able to do it better. I am writing it from my memory.
