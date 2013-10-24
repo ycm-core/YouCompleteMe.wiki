@@ -17,14 +17,14 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 5. [Install Vundle][vundle-win].
 6. Install YCM with Vundle.
 7. Create a build directory and `cd` into it.
-8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`
+8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>\vimfiles\bundle\YouCompleteme\cpp`
     * If it fails by saying that Python could not be found, then do the following:
         1. Delete _everything_ in your build directory first.
         2. Make sure you installed Python 2.7 x64, not x86.
-9. Open the SLN file in VS2012, change to Release mode (`Build -> Config Manager -> Active Solution Config -> Release` in VS2012) and build **just** the `ycm_core` project by right clicking on it in the Solution Explorer and choosing `Project Only -> Build Only ycm_core`. You'll probably see tons of warnings during the build; ignore them. If you get the error about `..\BoostParts\Release\BoostParts.lib` missing, build `BoostParts` first using the same right click menu, then build `ycm_core` again. The build product will be a `ycm_core.pyd` in your `YouCompleteMe/python` folder. 
+9. Open the SLN file in VS2012, change to Release mode (`Build -> Config Manager -> Active Solution Config -> Release` in VS2012) and build **just** the `ycm_core` project by right clicking on it in the Solution Explorer and choosing `Project Only -> Build Only ycm_core`. You'll probably see tons of warnings during the build; ignore them. If you get the error about `..\BoostParts\Release\BoostParts.lib` missing, build `BoostParts` first using the same right click menu, then build `ycm_core` again. The build product will be a `ycm_core.pyd` in your `YouCompleteMe\python` folder. 
     * You can also build it from the command line with `msbuild` (Normally located in `C:\Windows\Microsoft.NET\Framework64\v4.0.xxxxx`):
     `msbuild /t:ycm_core /property:configuration=Release YouCompleteMe.sln`
-10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\.vim\bundle\YouCompleteMe\python` if it's not there already.
+10. Copy `ycm_core.pyd` from `ycm\Release` to `<USERFOLDER>\vimfiles\bundle\YouCompleteMe\python` if it's not there already.
 
 
 If you want semantic support for C-family languages, look for instructions below.
@@ -48,19 +48,19 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 4. Install [CMake][cmake].
 5. Install [Vundle][vundle-win].
 6. Install YouCompleteMe using Vundle.
-8. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
+8. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
     `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
     `add_definitions(-DBOOST_PYTHON_SOURCE)`  
     `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
     `add_definitions(-DMS_WIN64)`  
-9. Edit `%USERPROFILE%\.vim\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:  
+9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:  
     `// namespace boost {`  
     `// void tss_cleanup_implemented() {}`  
     `// };`
 7. Create a `build` directory and `cd` into it.
-10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\.vim\bundle\YouCompleteMe\cpp`
+10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
-12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\.vim\bundle\YouCompleteMe\python`
+12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
 # Instructions for Cygwin (non-clang)
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
@@ -114,11 +114,11 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 
 1. Install all requirements from the instructions above. Dont compile anything yet.
 2. Create a build directory and `cd` into it.
-3. Suppose you are've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>/.vim/bundle/YouCompleteme/cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
+3. Suppose you are've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>\vimfiles\bundle\YouCompleteme\cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
 4. Now build `ycm_core` solution. If you are getting errors like:
     * `'boost::bind' : ambiguous call to overloaded function`. This issue was fixed, try updating to the latest version of YCM.
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
-5. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\.vim\bundle\YouCompleteme\python``.
+5. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\vimfiles\bundle\YouCompleteme\python``.
 
 
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
