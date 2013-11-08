@@ -58,7 +58,7 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
     `// void tss_cleanup_implemented() {}`  
     `// };`
 7. Create a `build` directory and `cd` into it.
-10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`. If cmake complains about that 'CMAKE_MAKE_PROGRAM is not set', then you should probably add this argument: `-D"CMAKE_MAKE_PROGRAM:PATH=C:/PATH/TO/YOUR/make.exe"`
+10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
