@@ -2,10 +2,6 @@ Please note that there is **no official YCM support for Windows**, so don't comp
 
 Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
 
-# Known issues
-
-YCM seems not integrates with UltiSnips on Windows. You can either change key bindings or send pull requests to solve this problem.
-
 # Instructions for 64-bit using Visual Studio 2012 Express
 
 Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **without** semantic support for C-family languages.
