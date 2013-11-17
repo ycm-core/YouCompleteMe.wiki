@@ -37,7 +37,7 @@ clang issue, not a YCM one.
 # Instructions for 64-bit using MinGW64
 
 Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.  
-**IMPORTANT:** If you use version 4.8.1 or greater it is very likely that error ``undefined reference to `InterlockedCompareExchange'`` will occur. In that case after step 6. replace file `cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
+**IMPORTANT:** If you use version 4.8.1 or greater it is very likely that error ``undefined reference to `InterlockedCompareExchange'`` will occur. In that case use earlier version of compiler or after step 6. replace file `cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
 
 1. Download the -win64 version of [MinGW64][mingw64]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
 2. Install [Python 2.7 x86-64 for Windows][python-dl].
@@ -59,6 +59,41 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
     `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
+
+# Instructions for 64-bit using MinGW64 (clang)
+
+Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **with** semantic support for C-family languages.
+
+1. Download the -win64 mingw-builds version of [MinGW-w64][mingw-builds]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
+2. Install [Python 2.7 x86-64 for Windows][python-dl] to `C:\Python27`.
+3. You can try to [make libpython27.a][libpython-stack] or download from [here][libpython-dl] (tip: you can unpack installer with 7-Zip). Make sure that you put libpython27.a in `C:\Python27\libs` directory.
+4. Compile LLVM with clang or [download][clang-haroogan] again from Haroogan. Click on [proper number][clang-haroogan-dl] in download section to download LLVM. Unpack it to `C:\LLVM`
+5. You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds that are confirmed working.
+6. Install [CMake][cmake].
+7. Install:
+    * [Vundle][vundle-win] and install YouCompleteMe using Vundle
+    * **OR** [Pathogen], make dir in `vimfiles\bundle\YouCompleteMe`, `cd` in `Git Bash` into it and run:  
+    `git clone https://github.com/Valloric/YouCompleteMe .`  
+    `git submodule update --init --recursive`
+8. Replace file `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
+9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
+    `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
+    `add_definitions(-DBOOST_PYTHON_SOURCE)`  
+    `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
+    `add_definitions(-DMS_WIN64)`  
+10. Create a `build` directory and `cd` into it.
+11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
+    `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
+12. Run `mingw32-make ycm_support_libs` (Don't worry about the `32` in that command)
+13. Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
+
+**Possible errors:**
+* "cmake exit with error and linking to wrong compilers/libraries"  
+    - Check if you have YouCompleteMe and build directory on the same drive (in this guide `C:\`) as MinGW, Python and LLVM.
+* "during linking stage occurs ``undefined reference to `Interlocked...'`` error"  
+    - If you are sure that you made step 8. correctly, then probably is error in boost libraries. Wait for update of YouCompleteMe's Boost library or use Google to resolve that issue and then update wiki, please.
+* "during compiling stage occurs ``undefined reference to `__imp__Py_...'``"  
+    - delete all files from build directory, check if `libpython27.a` is in `C:\Python27\libs` directory and repeat from step 11. Check if cmake found `libpython27.a`.
 
 # Instructions for Cygwin (non-clang)
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
@@ -123,12 +158,18 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
 [vim-msvc]: https://code.google.com/p/vim/source/browse/src/INSTALLpc.txt
 [python-dl]: http://www.python.org/getit/
+[libpython-stack]: http://stackoverflow.com/questions/11182765/how-can-i-build-my-c-extensions-with-mingw-w64-in-python
+[libpython-dl]: http://www.lfd.uci.edu/~gohlke/pythonlibs/#libpython
 [vundle-win]: https://github.com/gmarik/vundle/wiki/Vundle-for-Windows
+[pathogen]: https://github.com/tpope/vim-pathogen
 [cmake]: http://www.cmake.org/cmake/resources/software.html
-[x64vim]: https://bitbucket.org/Haroogan/64-bit-vim-builds-for-windows-64-bit/downloads
+[x64vim]: https://bitbucket.org/Haroogan/vim-for-windows/src
 [cream]: http://sourceforge.net/projects/cream/files/Vim/
 [chocolatey]: http://chocolatey.org
 [winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
 [clang]: http://clang.llvm.org/get_started.html
+[clang-haroogan]: https://bitbucket.org/Haroogan/llvm-for-windows/src
+[clang-haroogan-dl]: https://bitbucket.org/Haroogan/llvm-for-windows/downloads/llvm-3.4-mingw-w64-4.8.1-x64-posix-sjlj.zip
 [mingw64]: http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.8-release/
+[mingw-builds]: http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.8.2/threads-posix/sjlj/
 [interlocked]: https://github.com/Reikion/YouCompleteMe/blob/master/cpp/BoostParts/boost/detail/interlocked.hpp
