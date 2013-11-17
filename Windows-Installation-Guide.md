@@ -36,7 +36,8 @@ clang issue, not a YCM one.
 
 # Instructions for 64-bit using MinGW64
 
-Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.
+Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.  
+**IMPORTANT:** If you use version 4.8.1 or greater it is very likely that error ``undefined reference to `InterlockedCompareExchange'`` will occur. In that case after step 6. replace file `cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
 
 1. Download the -win64 version of [MinGW64][mingw64]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
 2. Install [Python 2.7 x86-64 for Windows][python-dl].
@@ -129,4 +130,5 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 [chocolatey]: http://chocolatey.org
 [winsdk]: http://msdn.microsoft.com/en-US/windows/desktop/hh852363.aspx
 [clang]: http://clang.llvm.org/get_started.html
-[mingw64]: http://iweb.dl.sourceforge.net/project/mingw-w64/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.8-release/
+[mingw64]: http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/rubenvb/gcc-4.8-release/
+[interlocked]: https://github.com/Reikion/YouCompleteMe/blob/master/cpp/BoostParts/boost/detail/interlocked.hpp
