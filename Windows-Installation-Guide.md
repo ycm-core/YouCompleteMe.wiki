@@ -4,7 +4,7 @@ Before starting this installation procedure, it's _critically_ important that yo
 
 # Vim YouCompleteMe for Windows
 
-If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][]. Both x86 and x64 architectures are supported. The installation guide is included.
+If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][]. Both x86 and x64 architectures are supported. The installation guide and coverage of common pitfalls are included.
 
 # Instructions for 64-bit using Visual Studio 2012 Express
 
