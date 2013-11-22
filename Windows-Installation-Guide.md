@@ -2,6 +2,10 @@ Please note that there is **no official YCM support for Windows**, so don't comp
 
 Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
 
+# Vim YouCompleteMe for Windows
+
+If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][]. The installation guide is included.
+
 # Instructions for 64-bit using Visual Studio 2012 Express
 
 Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **without** semantic support for C-family languages.
@@ -154,7 +158,7 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
 5. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\vimfiles\bundle\YouCompleteme\python``.
 
-
+[Vim YouCompleteMe for Windows]: https://bitbucket.org/Haroogan/vim-youcompleteme-for-windows/
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
 [vim-msvc]: https://code.google.com/p/vim/source/browse/src/INSTALLpc.txt
 [python-dl]: http://www.python.org/getit/
