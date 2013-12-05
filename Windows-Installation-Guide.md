@@ -110,6 +110,7 @@ Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloa
 5. `make ycm_core`
 6. `cd ~/.vim/bundle/YouCompleteMe/python/`
 7. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll` # notice the extension rename--cygwin python imports dll, pyc, and py extensions (NOT pyd)
+8. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_client_support.pyd ycm_client_support.dll`
 
 I've uploaded my compiled version to (2013-08-31): https://github.com/saamalik/dotvim/tree/master/windows/windows_binaries
 
