@@ -103,7 +103,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
 
 0. Compile VIM (might not be necessary if the cygwin Vim version is greater than 7.3.538): https://gist.github.com/saamalik/5808448
-1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, and *CMake*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
+1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, *CMake*, and *make*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
 2. `cd ~/.vim/bundle/YouCompleteMe`
 3. `mkdir build_cygwin && cd build_cygwin`
 4. `cmake -G "Unix Makefiles" . ../cpp` # ignore the legacy cygwin error bla bla bla
