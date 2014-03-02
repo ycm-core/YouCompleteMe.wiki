@@ -100,7 +100,9 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
     - delete all files from build directory, check if `libpython27.a` is in `C:\Python27\libs` directory and repeat from step 11. Check if cmake found `libpython27.a`.
 
 # Instructions for Cygwin (non-clang)
-Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python.
+Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python. 
+
+If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defined, patch boost as [Aneurin suggested]{https://github.com/Valloric/YouCompleteMe/issues/684) to fix.
 
 0. Compile VIM (might not be necessary if the cygwin Vim version is greater than 7.3.538): https://gist.github.com/saamalik/5808448
 1. Install the following packages through Cygwin setup.exe: *python*, *gcc4*, *CMake*, and *make*. Versions I used: `python-2.7.3-1`, `gcc-4.5.3-3`, and `cmake-2.8.9-2`, 
@@ -117,6 +119,8 @@ I've uploaded my compiled version to (2013-08-31): https://github.com/saamalik/d
 
 # Instructions for Cygwin (clang)
 Note: This is very naive manual, somebody should be able to do it better. I am writing it from my memory.
+
+If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defined, patch boost as [Aneurin suggested]{https://github.com/Valloric/YouCompleteMe/issues/684) to fix.
 
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python. Be sure that you are NOT using cygwin clang packages. You cannot use cygwin clang, because there is an old version of it. (you need at least version 3.2). Following note has been taken with clang 3.4.  
 1. Download and compile LLVM and clang and follow their manual http://clang.llvm.org/get_started.html  
