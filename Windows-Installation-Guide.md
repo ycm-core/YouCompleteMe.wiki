@@ -45,7 +45,7 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 
 1. Download the -win64 version of [MinGW64][mingw64]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
 2. Install [Python 2.7 x86-64 for Windows][python-dl].
-3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds for patch level 7.3.761 that are confirmed working.
+3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds that are confirmed working.
 4. Install [CMake][cmake].
 5. Install [Vundle][vundle-win].
 6. Install YouCompleteMe using Vundle.
