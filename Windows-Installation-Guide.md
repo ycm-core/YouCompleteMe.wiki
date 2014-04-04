@@ -12,7 +12,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 
 1. Install [Visual Studio 2012 Express for Windows Desktop][vse].
 2. [Download Python 2.7 x86-64 for Windows][python-dl].
-3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds for patch level 7.3.761 that are confirmed working.
+3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds that are confirmed working.
 4. [Install CMake][cmake].
 5. [Install Vundle][vundle-win].
 6. Install YCM with Vundle.
