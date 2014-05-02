@@ -25,15 +25,11 @@ Compiling Vim from source is actually not that difficult. Here's what you should
                     --enable-pythoninterp \
                     --with-python-config-dir=/usr/lib/python2.7-config \
                     --enable-perlinterp \
+                    --enable-luainterp \
                     --enable-gui=gtk2 --enable-cscope --prefix=/usr
         make VIMRUNTIMEDIR=/usr/share/vim/vim74
         sudo make install
 
-  You may also wish to add
-
-        --enable-luainterp
-
-  if you wish to support plugins that require Lua.
 
   If you want to be able to easily uninstall the package use `checkinstall` instead of `sudo make install`
 
