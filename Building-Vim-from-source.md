@@ -27,6 +27,7 @@ Compiling Vim from source is actually not that difficult. Here's what you should
                     --enable-perlinterp \
                     --enable-luainterp \
                     --enable-gui=gtk2 --enable-cscope --prefix=/usr
+                    --enable-
         make VIMRUNTIMEDIR=/usr/share/vim/vim74
         sudo make install
 
