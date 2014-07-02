@@ -17,7 +17,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 5. [Install Vundle][vundle-win].
 6. Install YCM with Vundle.
 7. Create a build directory and `cd` into it.
-8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>\vimfiles\bundle\YouCompleteme\cpp`
+8. Run `cmake -G "Visual Studio 11 Win64" . <USERFOLDER>\vimfiles\bundle\YouCompleteme\third_party\ycmd\cpp`
     * If it fails by saying that Python could not be found, then do the following:
         1. Delete _everything_ in your build directory first.
         2. Make sure you installed Python 2.7 x64, not x86.
@@ -49,17 +49,17 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 4. Install [CMake][cmake].
 5. Install [Vundle][vundle-win].
 6. Install YouCompleteMe using Vundle.
-8. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
+8. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\CMakeLists.txt` and add the following lines:  
     `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
     `add_definitions(-DBOOST_PYTHON_SOURCE)`  
     `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
     `add_definitions(-DMS_WIN64)`  
-9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:  
+9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:  
     `// namespace boost {`  
     `// void tss_cleanup_implemented() {}`  
     `// };`
 7. Create a `build` directory and `cd` into it.
-10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
+10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
     `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
@@ -79,14 +79,14 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
     * **OR** [Pathogen], make dir in `vimfiles\bundle\YouCompleteMe`, `cd` in `Git Bash` into it and run:  
     `git clone https://github.com/Valloric/YouCompleteMe .`  
     `git submodule update --init --recursive`
-8. Replace file `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
-9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp\CMakeLists.txt` and add the following lines:  
+8. Replace file `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
+9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\CMakeLists.txt` and add the following lines:  
     `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`  
     `add_definitions(-DBOOST_PYTHON_SOURCE)`  
     `add_definitions(-DBOOST_THREAD_BUILD_DLL)`  
     `add_definitions(-DMS_WIN64)`  
 10. Create a `build` directory and `cd` into it.
-11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
+11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
     `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
 12. Run `mingw32-make ycm_support_libs` (Don't worry about the `32` in that command)
 13. Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
@@ -158,7 +158,7 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 
 1. Install all requirements from the instructions above. Dont compile anything yet.
 2. Create a build directory and `cd` into it.
-3. Suppose you are've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>\vimfiles\bundle\YouCompleteme\cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
+3. Suppose you are've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
 4. Now build `ycm_core` solution. If you are getting errors like:
     * `'boost::bind' : ambiguous call to overloaded function`. This issue was fixed, try updating to the latest version of YCM.
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
