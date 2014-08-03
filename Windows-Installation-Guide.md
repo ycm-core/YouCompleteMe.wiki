@@ -100,6 +100,8 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
     - delete all files from build directory, check if `libpython27.a` is in `C:\Python27\libs` directory and repeat from step 11. Check if cmake found `libpython27.a`.
 
 # Instructions for Cygwin (non-clang)
+__These instructions are out of date and no longer work__
+
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python. 
 
 If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defined, to fix see [issue 684] for instructions on patching boost.
@@ -118,6 +120,8 @@ If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defin
 I've uploaded my compiled version to (2013-08-31): https://github.com/saamalik/dotvim/tree/master/windows/windows_binaries
 
 # Instructions for Cygwin (clang)
+__These instructions are out of date and no longer work__
+
 Note: This is very naive manual, somebody should be able to do it better. I am writing it from my memory.
 
 If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defined, to fix see [issue 684] for instructions on patching boost.
