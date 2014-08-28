@@ -7,6 +7,20 @@ Compiling Vim from source is actually not that difficult. Here's what you should
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev ruby-dev mercurial
 
+For Fedora 20, that would be the following:
+
+        sudo yum install -y lua lua-devel luajit luajit-devel \
+        ctags mercurial python python-devel \
+        python3 python3-devel tcl-devel \
+        perl perl-devel perl-ExtUtils-ParseXS \
+        perl-ExtUtils-XSpp perl-ExtUtils-CBuilder \
+        perl-ExtUtils-Embed
+
+This step is needed to rectify an issue with how Fedora 20 installs XSubPP:
+
+        # symlink xsubpp (perl) from /usr/bin to the perl dir
+        sudo ln -s /usr/bin/xsubpp /usr/share/perl5/ExtUtils/xsubpp. 
+
 2. Remove vim if you have it already.
 
         sudo apt-get remove vim vim-runtime gvim
