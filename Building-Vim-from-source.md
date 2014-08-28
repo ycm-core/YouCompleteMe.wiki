@@ -9,7 +9,7 @@ Compiling Vim from source is actually not that difficult. Here's what you should
 
 For Fedora 20, that would be the following:
 
-        sudo yum install -y lua lua-devel luajit luajit-devel \
+        sudo yum install -y ruby ruby-devel lua lua-devel luajit luajit-devel \
         ctags mercurial python python-devel \
         python3 python3-devel tcl-devel \
         perl perl-devel perl-ExtUtils-ParseXS \
