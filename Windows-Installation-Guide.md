@@ -6,7 +6,7 @@ Before starting this installation procedure, it's _critically_ important that yo
 
 If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][]. Both x86 and x64 architectures are supported. The installation guide and coverage of common pitfalls are included.
 
-## C# semantic completion using this method.
+###  C# semantic completion using this method.
 
 For c# semantic completion cd into `VimFiles\Bundle\YouCompleteMe\Python\ycm\completers\cs\OmniSharpServer` and then build it with `msbuild` if it isn't already built. After this head into vim and load up a C# file and run the command :YcmCompleter StartServer (like it says in the help file)
 
