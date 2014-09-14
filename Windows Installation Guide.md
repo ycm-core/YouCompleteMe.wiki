@@ -100,7 +100,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 **Possible errors:**
 * "cmake exit with error and linking to wrong compilers/libraries"  
     - Check if you have YouCompleteMe and build directory on the same drive (in this guide `C:\`) as MinGW, Python and LLVM.
-* step 12. make - Linking CXX shared library C:\Users\P\vimfiles\bundle\YouCompleteMe\third_party\
+* step 12. make (90%) - Linking CXX shared library C:\Users\P\vimfiles\bundle\YouCompleteMe\third_party\
 ycmd\ycm_core.pyd - C:/MinGW64/bin/../lib/gcc/x86_64-w64-mingw32/4.8.2/../../../../x86_64-w64-mingw3
 2/bin/ld.exe: i386 architecture of input file `C:\Python27\libs\libpython27.a(du
 ks00143.o)' is incompatible with i386:x86-64 output... This is caused by forgetting to reinstall libpython27.a in step 3. after reinstalling Python 2.7 in step 2.
