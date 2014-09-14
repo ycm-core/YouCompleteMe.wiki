@@ -95,15 +95,20 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
     `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
 12. Run `mingw32-make ycm_support_libs` (Don't worry about the `32` in that command)
-13. Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
+13. Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
 **Possible errors:**
 * "cmake exit with error and linking to wrong compilers/libraries"  
     - Check if you have YouCompleteMe and build directory on the same drive (in this guide `C:\`) as MinGW, Python and LLVM.
+* step 12. make - Linking CXX shared library C:\Users\P\vimfiles\bundle\YouCompleteMe\third_party\
+ycmd\ycm_core.pyd - C:/MinGW64/bin/../lib/gcc/x86_64-w64-mingw32/4.8.2/../../../../x86_64-w64-mingw3
+2/bin/ld.exe: i386 architecture of input file `C:\Python27\libs\libpython27.a(du
+ks00143.o)' is incompatible with i386:x86-64 output... This is caused by forgetting to reinstall libpython27.a in step 3. after reinstalling Python 2.7 in step 2.
 * "during linking stage occurs ``undefined reference to `Interlocked...'`` error"  
     - If you are sure that you made step 8. correctly, then probably is error in boost libraries. Wait for update of YouCompleteMe's Boost library or use Google to resolve that issue and then update wiki, please.
 * "during compiling stage occurs ``undefined reference to `__imp__Py_...'``"  
     - delete all files from build directory, check if `libpython27.a` is in `C:\Python27\libs` directory and repeat from step 11. Check if cmake found `libpython27.a`.
+* 
 
 # Instructions for Cygwin (non-clang)
 __These instructions are out of date and no longer work__
