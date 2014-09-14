@@ -100,6 +100,9 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 **Possible errors:**
 * "cmake exit with error and linking to wrong compilers/libraries"  
     - Check if you have YouCompleteMe and build directory on the same drive (in this guide `C:\`) as MinGW, Python and LLVM.
+* if Vim :version  indicates +python/dyn  then Vim was compiled with Python2 support - that's good.
+  but if Vim :echo has('python') returns 0 then you have the wrong memory model of Python2 installed - bad.
+* Could NOT find PythonLibs (missing: PYTHON_LIBRARIES PYTHON_INCLUDE_DIRS) - caused by %PATH% problems - and not necessarily with Python! 
 * step 12. make (90%) - Linking CXX shared library C:\Users\P\vimfiles\bundle\YouCompleteMe\third_party\
 ycmd\ycm_core.pyd - C:/MinGW64/bin/../lib/gcc/x86_64-w64-mingw32/4.8.2/../../../../x86_64-w64-mingw3
 2/bin/ld.exe: i386 architecture of input file `C:\Python27\libs\libpython27.a(du
