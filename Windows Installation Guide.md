@@ -141,6 +141,9 @@ If you use Cygwin 64bit you may see an error regarding LONG BIT improperly defin
 
 Make sure to use the Cygwin packages of python, gcc4, and cmake--not the downloadable windows binaries of CMake and Python. Be sure that you are NOT using cygwin clang packages. You cannot use cygwin clang, because there is an old version of it. (you need at least version 3.2). Following note has been taken with clang 3.4.  
 1. Download and compile LLVM and clang and follow their manual http://clang.llvm.org/get_started.html  
+Use the config options
+    --enable-optimized
+    --disable-assertions
 2. I was not able to finish `make` with LLVM/CLANG under the cygwin (with cmake generated Makefiles), but if you are, you should have clang installed in /usr/local/ directory.  
 If `make` fails for you too in the test phase (after message "Linking CXX executable ../../../../bin/c-index-test.exe" message), follow 3 else follow 6.  
 3. Copy llvm/include into the /usr/local/include  
