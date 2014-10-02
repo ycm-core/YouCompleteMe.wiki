@@ -154,9 +154,9 @@ If `make` fails for you too in the test phase (after message "Linking CXX execut
 7. `cp ~/.vim/bundle/YouCompleteMe/build_cygwin/ycm/ycm_core.pyd ycm_core.dll` # notice the extension rename--cygwin python imports dll, pyc, and py extensions (NOT pyd)
    
 __Hi, all! I had found a better way to compile YCM under Cygwin with clang was installed__
-* There is no need to build clang by yourself, you just need to install clang binary in Cygwin setup.exe
+There is no need to build clang by yourself, you just need to install clang binary in Cygwin setup.exe
 First, modify these lines like below in ~/.vim/bundle/YouCompleteMe/third_party/ycmd/build.sh  
-Before modify:  
+*Before modify:  
 `cmake_args=""  `  
 `omnisharp_completer=false  `  
 `for flag in $@; do  `  
@@ -176,7 +176,7 @@ Before modify:
 `  esac  `  
 `done  `  
 
-After modify:  
+*After modify:  
 `cmake_args="-DEXTERNAL_LIBCLANG_PATH=/usr/lib/libclang.dll.a"  `  
 `omnisharp_completer=false  `  
 `#for flag in $@; do  `  
@@ -196,7 +196,7 @@ After modify:
 `#  esac  `  
 `#done  `  
 
-Then, run these command:  
+*Then, run these command:  
 `cd ~/.vim/bundle/YouCompleteMe`  
 `./install.sh`  
   
