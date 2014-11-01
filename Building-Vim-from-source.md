@@ -7,20 +7,20 @@ Here's what you should do:
 
     ```sh
     sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
-    libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
-    libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
-    ruby-dev mercurial
+        libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
+        libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
+        ruby-dev mercurial
     ```
 
     For Fedora 20, that would be the following:
 
     ```sh
-    sudo yum install -y ruby ruby-devel lua lua-devel luajit luajit-devel \
-    ctags mercurial python python-devel \
-    python3 python3-devel tcl-devel \
-    perl perl-devel perl-ExtUtils-ParseXS \
-    perl-ExtUtils-XSpp perl-ExtUtils-CBuilder \
-    perl-ExtUtils-Embed
+    sudo yum install -y ruby ruby-devel lua lua-devel luajit 
+        luajit-devel ctags mercurial python python-devel \
+        python3 python3-devel tcl-devel \
+        perl perl-devel perl-ExtUtils-ParseXS \
+        perl-ExtUtils-XSpp perl-ExtUtils-CBuilder \
+        perl-ExtUtils-Embed
     ```
 
     This step is needed to rectify an issue with how Fedora 20 installs XSubPP:
@@ -87,7 +87,7 @@ Here's what you should do:
     **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing
     `--enable-gui=gtk2` to `--enable-gui=gnome2`**
 
-    **You may need to add
+    **You may need to add  
     `--with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu/` to
     the `configure` call.**
 
