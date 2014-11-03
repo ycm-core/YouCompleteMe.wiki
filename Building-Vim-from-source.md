@@ -15,7 +15,7 @@ Here's what you should do:
     For Fedora 20, that would be the following:
 
     ```sh
-    sudo yum install -y ruby ruby-devel lua lua-devel luajit 
+    sudo yum install -y ruby ruby-devel lua lua-devel luajit \
         luajit-devel ctags mercurial python python-devel \
         python3 python3-devel tcl-devel \
         perl perl-devel perl-ExtUtils-ParseXS \
@@ -27,7 +27,7 @@ Here's what you should do:
 
     ```sh
     # symlink xsubpp (perl) from /usr/bin to the perl dir
-    sudo ln -s /usr/bin/xsubpp /usr/share/perl5/ExtUtils/xsubpp. 
+    sudo ln -s /usr/bin/xsubpp /usr/share/perl5/ExtUtils/xsubpp 
     ```
 
 2. Remove vim if you have it already.
