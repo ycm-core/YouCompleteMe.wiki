@@ -9,7 +9,7 @@ If you are not a masochist, then it's probably better to download pre-built and 
 **C# semantic completion using this method:**
 
 C:\Users\Dave\
-For c# semantic completion cd into `~\vimfiles\third_party\ycmd\third_party\OmniSharpServer` (or e.g. `~\vimfiles\bundle\third_party\ycmd\third_party\OmniSharpServer`) then build it with `msbuild` or VC Express 2012/2013 if it isn't already built. In VC Express 2013 you simply Right Click on the solution -> Build, then confirm teh output states `9 Succeeded`.
+For c# semantic completion cd into `~\vimfiles\third_party\ycmd\third_party\OmniSharpServer` (or e.g. `~\vimfiles\bundle\third_party\ycmd\third_party\OmniSharpServer`) then build it with `msbuild` or VC Express 2012/2013 if it isn't already built. In VC Express 2013 you simply Right Click on the solution, click Build, then confirm the output states `9 Succeeded`.
 
 After this, head into vim and load up a C# file and run the command :YcmCompleter StartServer (like it says in the help file). If there are no errors, you've been successful. Good job!
 
