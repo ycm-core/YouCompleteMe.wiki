@@ -210,11 +210,9 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 2. You will need 32-bit versions of Python and CMake.  If you have [Chocolatey][chocolatey], you can `cinst python.x86` and `cinst cmake`, otherwise you will need to install these manually.
 3. Install YCM with Pathogen/Vundle/etc.
 4. Open a command prompt with the SDK utilities included in the PATH (e.g. msbuild.exe is in the %PATH%).
-5. `cd path\to\ycm`
+5. `cd path\to\YouCompleteMe\third_party\ycmd`
 6. `cmake -G "Visual Studio 11" cpp`
 7. `msbuild /t:ycm_core;ycm_client_support /property:configuration=Release YouCompleteMe.sln`
-8. `copy ycm\Release\ycm_core.pyd python`
-9. `copy ycm\Release\ycm_client_support.pyd python`
 
 # Instructions for compiling YCM with Clang support
  Now prebuilt Clang snapshots are available on the [LLVM snapshot builds](http://llvm.org/builds/) site. you don't need to compile it yourself, get latest Windows snapshot build from that page.
