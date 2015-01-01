@@ -43,7 +43,7 @@ Here's what you should do:
     ```
 
 3. Once everything is installed, getting the source is easy.
-   If you're not using vim 7.3,
+   If you're not using vim 7.4,
    make sure to set the VIMRUNTIMEDIR variable correctly below
    (for instance, with vim 7.4a, use /usr/share/vim/vim74a):
 
