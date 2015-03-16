@@ -96,7 +96,7 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
     `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"` 
 12. Run `mingw32-make ycm_support_libs` (Don't worry about the `32` in that command)
-13. Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
+13. (Obsolete) Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
 **Possible errors:**
 * "cmake exit with error and linking to wrong compilers/libraries"  
