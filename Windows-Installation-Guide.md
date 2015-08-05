@@ -114,6 +114,7 @@ ks00143.o)' is incompatible with i386:x86-64 output... This is caused by forgett
     - delete all files from build directory, check if `libpython27.a` is in `C:\Python27\libs` directory and repeat from step 11. Check if cmake found `libpython27.a`.
 * during linking stage "..\BoostParts\libBoostParts.a(tss_dll.cpp.obj):tss_dll.cpp:(.text+0x70): multiple definition of `boost::tss_cleanup_implemented()'"
     - comment out  `namespace boost { void tss_cleanup_implemented() {} };` in `ycm_client_supprt.cpp and ycm_core.cpp`
+* if you compiled LLVM on windows with mingw following the instructions at http://stackoverflow.com/questions/9427356/how-to-compile-clang-on-windows note that PATH_TO_LLVM_ROOT will actually need to point to the location of the clang folder under tools, not the top level LLVM folder
 
 # Instructions for Cygwin (non-clang)
 __These instructions are out of date and no longer work__
