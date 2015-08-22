@@ -4,7 +4,7 @@ Before starting this installation procedure, it's _critically_ important that yo
 
 # Vim YouCompleteMe for Windows
 
-If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][]. Both x86 and x64 architectures are supported. The installation guide and coverage of common pitfalls are included.
+If you are not a masochist, then it's probably better to download pre-built and ready-to-use distributions of YCM for Windows. One reliable option is [Vim YouCompleteMe for Windows][] (**link broken as of 2015-08-23**). Both x86 and x64 architectures are supported. The installation guide and coverage of common pitfalls are included.
 
 **C# semantic completion using this method:**
 
