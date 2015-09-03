@@ -226,7 +226,7 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 4. Now build `ycm_core` solution. If you are getting errors like:
     * `'boost::bind' : ambiguous call to overloaded function`. This issue was fixed, try updating to the latest version of YCM.
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
-5. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\vimfiles\bundle\YouCompleteme\python``.
+5. If building successfully finished, `ycm_core.pyd` and **and** `libclang.dll` should have been copied to  ``<USERFOLDER>\vimfiles\bundle\YouCompleteMe\third_party\ycmd``.
 
 [Vim YouCompleteMe for Windows]: https://bitbucket.org/Haroogan/vim-youcompleteme-for-windows/
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
