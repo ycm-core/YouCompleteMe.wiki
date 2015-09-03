@@ -222,11 +222,11 @@ You will need [Visual Studio Express][vse] installed, or you can also install th
 
 1. Install all requirements from the instructions above. Dont compile anything yet.
 2. Create a build directory and `cd` into it.
-3. Suppose you are've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
+3. Suppose you've successfully installed Clang from installer in a `C:\LLVM` dir. Now, run `cmake -G "Visual Studio 11" -DPATH_TO_LLVM_ROOT=C:\LLVM . <USERFOLDER>\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. Dont forget to change a VS version and a path to Clang build dir if you are using different VS version or build path.
 4. Now build `ycm_core` solution. If you are getting errors like:
     * `'boost::bind' : ambiguous call to overloaded function`. This issue was fixed, try updating to the latest version of YCM.
     * `unresolved external symbol __imp__clang_createIndex` - that means that linker cant find Clang libraries. Check your path specified in `Configuration Properties -> Linker -> Input -> Additional Dependencies` field.
-5. If building successfully finished, copy `ycm_core.pyd` from `ycm\Release` **and** `libclang.dll` from `C:\build\bin\Release` to ``<USERFOLDER>\vimfiles\bundle\YouCompleteme\python``.
+5. If building successfully finished, `ycm_core.pyd` and `libclang.dll` should have been copied to ``<USERFOLDER>\vimfiles\bundle\YouCompleteme\python`` automatically.
 
 [Vim YouCompleteMe for Windows]: https://bitbucket.org/Haroogan/vim-youcompleteme-for-windows/
 [vse]: http://www.microsoft.com/visualstudio/eng/downloads#d-express-windows-desktop
