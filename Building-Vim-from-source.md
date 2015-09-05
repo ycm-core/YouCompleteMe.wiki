@@ -1,7 +1,7 @@
 Compiling Vim from source is actually not that difficult.
 Here's what you should do:
 
-1. First, install all the prerequisite libraries, including Mercurial.
+1. First, install all the prerequisite libraries, including Git.
    For a Debian-like Linux distribution like Ubuntu,
    that would be the following:
 
@@ -9,14 +9,14 @@ Here's what you should do:
     sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
-        ruby-dev mercurial
+        ruby-dev git
     ```
 
     For Fedora 20, that would be the following:
 
     ```sh
     sudo yum install -y ruby ruby-devel lua lua-devel luajit \
-        luajit-devel ctags mercurial python python-devel \
+        luajit-devel ctags git python python-devel \
         python3 python3-devel tcl-devel \
         perl perl-devel perl-ExtUtils-ParseXS \
         perl-ExtUtils-XSpp perl-ExtUtils-CBuilder \
@@ -49,7 +49,7 @@ Here's what you should do:
 
     ```sh
     cd ~
-    hg clone https://code.google.com/p/vim/
+    git clone https://github.com/vim/vim.git
     cd vim
     ./configure --with-features=huge \
                 --enable-multibyte \
