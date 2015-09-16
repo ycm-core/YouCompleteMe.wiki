@@ -19,6 +19,7 @@ Things you will need:
 If someone manages to build Vim on Windows as a 64-bit program, it'd be nice to have the option of running on x86 or x64, but the default binaries distributed through the Vim installer are x86 so we have no choice.
 
 This has been tested on Windows 10 and 8.1
+
 After installing Vundle, include YCM in the list of plugins:
 
     set nocompatible
