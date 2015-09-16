@@ -22,46 +22,9 @@ This has been tested on Windows 10 and 8.1
 
 After installing Vundle, include YCM in the list of plugins:
 
-    set nocompatible
-    filetype off
+    Plugin 'Valloric/YouCompleteMe'
 
-    set rtp+=~/.vim/bundle/Vundle.vim
-    let path='~/vimfiles/bundle'
-    set directory=.,$TEMP
-    call vundle#begin()
-
-    Plugin 'gmarik/Vundle.vim'
-
-    Plugin 'L9'
-    Plugin 'Valloric/YouCompleteMe'**<THIS IS THE IMPORTANT PART>*************************************
-    Plugin 'nanotech/jellybeans.vim'
-    Plugin 'a.vim'
-    Plugin 'vim-scripts/Align'
-    Plugin 'vim-scripts/AutoAlign'
-    Plugin 'scrooloose/syntastic'
-    Plugin 'scrooloose/nerdtree'
-    Plugin 'c.vim' 
-    Plugin 'cmd.vim'
-
-    call vundle#end()
-    filetype plugin indent on
-
-    colorscheme jellybeans
-    set number
-    set tabstop=4
-    set shiftwidth=4
-    set softtabstop=4
-    set smarttab
-    set expandtab
-    syntax on
-    set autochdir
-    set guifont=Liberation_Mono:h9
-
-    let g:C_UseTool_doxygen='yes'
-    let NERDTreeShowHidden=1
-    let g:ycm_global_ycm_extra_conf='./.ycm_extra_conf.py' 
-
-Run `:PluginInstall` on vim and it should download the YCM plugin dependencies and source. It takes a while, don't panic if it does. Afterwards, navigate to the folder where the Vundle downloaded it. Inside the YCM root directory, make a directory called `"ycmd_build"`. Run a command prompt inside that folder (shift-right click in file explorer or file open command prompt in file explorer or navigate manually) and run the CMake like so:
+Run `:PluginInstall` on vim and it should download the YCM plugin dependencies and source. It takes a while, don't panic if it does. Afterwards, navigate to the folder where Vundle downloaded it. Inside the YCM root directory, make a directory called `ycmd_build`. Run a command prompt inside that folder (shift-right click in file explorer or file open command prompt in file explorer or navigate manually) and run the CMake like so:
     
     cmake -G "Visual Studio 14" -DPATH_TO_LLVM_ROOT="C:\My\Path\To\LLVM" . ..\third_party\ycmd\cpp
 
@@ -69,7 +32,7 @@ Or, if you don't want C family completion:
 
     cmake -G "Visual Studio 14" . ..\third_party\ycmd\cpp 
 
-If you're not using VS 2015, replace `"Visual Studio 14"` with the appropriate version, and make sure to replace the LLVM path to wherever you installed LLVM. CMAKE should do its job and build the solution inside the ycmd_build directory. Open the solution, change to `Release` and build `ycm_core` and `ycm_client_support`. If set up properly, this should build the `ycm_core.pyd`, `ycm_client_support.pyd` and `libclang.dll` into `YouCompleteMe\third_party\ycmd`. If it didn't, copy them from the build folder (usually `ycmd_build\Release`, if not, search for them using file explorer inside the `ycmd_build` folder) into `YouCompleteMe\third_party\ycmd`. Run Vim or gVim. If you get a pop-up message about the application loading an incorrect version of the C runtime (not the exact message) you're in for a fun time. CMake and other applications are distributed with old versions of the C runtime dlls that Microsoft calls redistributables. By including the directory where these live in your PATH environment variable, programs decide to load it instead of the newer versions. 
+If you're not using VS 2015, replace `"Visual Studio 14"` with the appropriate version, and make sure to replace the LLVM path to wherever you installed LLVM. CMake should do its job and build the solution inside the ycmd_build directory. Open the solution, change to `Release` and build `ycm_core` and `ycm_client_support`. If set up properly, this should build the `ycm_core.pyd`, `ycm_client_support.pyd` and `libclang.dll` into `YouCompleteMe\third_party\ycmd`. If it didn't, copy them from the build folder (usually `ycmd_build\Release`, if not, search for them using file explorer inside the `ycmd_build` folder) into `YouCompleteMe\third_party\ycmd`. Run Vim or gVim. If you get a pop-up message about the application loading an incorrect version of the C runtime (not the exact message) you're in for a fun time. CMake and other applications are distributed with old versions of the C runtime dlls that Microsoft calls redistributables. By including the directory where these live in your PATH environment variable, programs decide to load it instead of the newer versions. 
 
 ### Fixing your PATH
 
@@ -77,11 +40,14 @@ If you didn't get the horrible message about the C runtime being incorrect, hurr
 
     set > pathout.txt
 
-We want to look at what's in the path. By typing out set, `cmd` spits out all the environment variables. Since I don't like text manipulation inside cmd, the above command spits it out into a `.txt` file for easier viewing. There should be a variable `Path=` inside the txt file. This is all the directories included in your system PATH variable. You will have to look in each of those directories and find two offending files:
+We want to look at what's in the path. By typing out `set`, the command prompt spits out all the environment variables. Since I don't like text manipulation inside cmd, the above command spits it out into a `.txt` file for easier viewing. There should be a variable `Path=` inside the txt file. This is all the directories included in your system PATH variable. You will have to look in each of those directories and find two offending files:
 
     msvcr90.dll, msvcp90.dll
 
-So, essentially, these dlls are old versions of Microsoft's runtime. One offending app that has these is CMake. What I've done is copy the newer dlls into the folder, renaming them as the old ones. I don't know if this is something you shouldn't do, but CMake still works for me and I can run Vim with YCM on Windows. There are other potentially offending directories; Intel directories are one of the most common. 
+So, essentially, these dlls are old versions of Microsoft's runtime. One offending app that has these is CMake. What I've done is copy the newer dlls into the folder, renaming them as the old ones. I don't know if this is something you shouldn't do, but CMake still works for me and I can run Vim with YCM on Windows. 
+Another solution that has worked for a peer is renaming the file such as `msvcr90x.dll` so that it doesn't load it but you keep the file in case it's a bad idea to delete.
+
+There are other potentially offending directories; Intel directories are one of the most common. 
 
 This part of the guide was written by user IkerGimenez, please let me know if any of this doesn't work or changes.
 Happy Viming!
