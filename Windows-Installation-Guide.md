@@ -33,7 +33,7 @@ After installing Vundle, include YCM in the list of plugins:
     Plugin 'gmarik/Vundle.vim'
 
     Plugin 'L9'
-    Plugin 'Valloric/YouCompleteMe' <THIS IS THE IMPORTANT PART>
+    Plugin 'Valloric/YouCompleteMe'**<THIS IS THE IMPORTANT PART>*************************************
     Plugin 'nanotech/jellybeans.vim'
     Plugin 'a.vim'
     Plugin 'vim-scripts/Align'
