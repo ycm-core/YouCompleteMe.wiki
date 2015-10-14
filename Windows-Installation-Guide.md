@@ -1,4 +1,7 @@
-Please note that there is **no official YCM support for Windows**, so don't complain if these instructions don't work for you. You are encouraged to improve this Wiki page and send pull requests that improve Windows support, but **DON'T** create issues on the tracker asking for Windows-related code changes or docs.
+### Update - October 14, 2015
+Windows is now officially supported by YouCompleteMe. Please follow the instructions in the [README.md](https://github.com/Valloric/YouCompleteMe#windows-installation).
+
+---
 
 Before starting this installation procedure, it's _critically_ important that you understand that the architecture (`x86` vs `x86-64`) that you build `ycm_core.pyd` for has to match the architecture of the `python27.dll` on your system _and_ the architecture of the Vim binary you will be running. All three need to match, otherwise things won't work.
 
