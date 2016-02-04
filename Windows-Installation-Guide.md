@@ -10,7 +10,7 @@ Before starting this installation procedure, it's _critically_ important that yo
 ### This was last updated September 15, 2015
 Things you will need:
 * Visual Studio - Community works just fine, has not been tested on Express
-* Python 2.* x86 - The newest Python2 binaries for Windows have been tested to work
+* Python 2.* x86 - The Python 2.7.10 binaries for Windows have been tested to work; 2.7.11 does not work, probably due to https://bugs.python.org/issue25824
 * CMake
 * Vundle
 * Vim
