@@ -168,103 +168,109 @@ ks00143.o)' is incompatible with i386:x86-64 output... This is caused by forgett
     - comment out  `namespace boost { void tss_cleanup_implemented() {} };` in `ycm_client_supprt.cpp and ycm_core.cpp`
 * if you compiled LLVM on windows with mingw following the instructions at http://stackoverflow.com/questions/9427356/how-to-compile-clang-on-windows note that PATH_TO_LLVM_ROOT will actually need to point to the location of the clang folder under tools, not the top level LLVM folder
 
+# Instructions for Cygwin64 (w/o clang)
 
-# Instructions for Cygwin64 (w/ clang)
-___This is what worked for me___
-
-Recent versions of cygclang.dll (>3.5) have made some runtime changes that result in python suffering a STATUS_ACCESS_VIOLATION when loading ycm_core.dll (in both 32-bit cygwin and 64-bit cygwin) when using the cygwin-provided development packages (as mentioned below). 
-
-Since there are no prepackaged builds of clang or llvm for cygwin that do not have this issue, and simply compiling clang leads to #include file search failures, I've written a guide on patching clang using the cygport project's llvm patches.
-
-Sources: 
+References: 
 
 \[1\] http://stackoverflow.com/a/21820642
 
 \[2\] https://sourceforge.net/projects/cygwin-ports/
 
+\[3\] https://github.com/Valloric/YouCompleteMe/issues/684
 
 ### Prerequisites
-1. gcc --version == 4.9.X. 
+1. `gcc --version == 4.9.X`
   * You can find this in the cygwin setup installer. Just downgrade gcc.
-  * If your cygwin only has gcc >= 5.0, this guide *might* work, but if it fails, try and compile clang > 3.7, using an equivalent version of cygwin-clang.patch, listed in the next step.
-2. Download or copy the cygwin64 boost.python patch from this [gist](https://gist.github.com/bittwiddler1/6fd883de4067d6a1d56a). Place this in ~/.vim/bundle/YouCompleteMe/third_party/ycmd/cpp/ and name it cygwin64.BoostParts.patch
+  * If your cygwin only has `gcc >= 5.0`, this guide *might* work, but if it fails, try and compile `clang > 3.7`, using an equivalent version of `cygwin-clang.patch`, listed in the next step.
+2. Download or copy the cygwin64 boost.python patch from this [gist](https://gist.github.com/bittwiddler1/6fd883de4067d6a1d56a). Place this in `~/.vim/bundle/YouCompleteMe/third_party/ycmd/cpp/` and name it `cygwin64.BoostParts.patch`
 
 ### Instructions
-1. Compile YCm as follows:
-    $ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
-    $ rm *.dll *.dll.a 
-    $ mkdir -pv cpp/build && cd cpp/
-    $ patch -p2 < cygwin64.BoostParts.patch #fix boost for cygwin64. Might not be necessary in future YCM released
-    $ cd build/
-    $ cmake -DCMAKE_BUILD_TYPE=Release  ..
-    $ make # replace with make -j <num-of-cores> for speed.
-2. To test that the ycm_core.dll does not cause any segfaults in python attempt the following:    
-    $ cd ../../ 
-    $ python.exe # Load python prompt
-    Python 2.7.10 (default, Jun  1 2015, 18:05:38)
-    [GCC 4.9.2] on cygwin
-    Type "help", "copyright", "credits" or "license" for more information.
-    >> import ycm_core
+1. Compile YCM as follows:
+```
+$ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
+$ rm *.dll *.dll.a 
+$ mkdir -pv cpp/build && cd cpp/
+$ patch -p2 < cygwin64.BoostParts.patch #fix boost for cygwin64. Might not be necessary in future YCM released
+$ cd build/
+$ cmake -DCMAKE_BUILD_TYPE=Release  ..
+$ make # replace with make -j <num-of-cores> for speed.
+```
+2. To test that the ycm_core.dll does not cause any segfaults in python attempt the following:
+```
+$ cd ../../ 
+$ python.exe # Load python prompt
+Python 2.7.10 (default, Jun  1 2015, 18:05:38)
+[GCC 4.9.2] on cygwin
+Type "help", "copyright", "credits" or "license" for more information.
+>> import ycm_core
+```
 3. If there are no errors, exit python by typing `quit()` and hitting enter or hit Ctrl-D.
 4. YCM should work fine in cygwin now! Make sure you've set up your global and per-project .ycm_extra_conf files!
 
 Enjoy!
 
 # Instructions for Cygwin64 (w/ clang)
-___This is what worked for me___
+___Disclaimer: This is what worked for me___
 
 Recent versions of cygclang.dll (>3.5) have made some runtime changes that result in python suffering a STATUS_ACCESS_VIOLATION when loading ycm_core.dll (in both 32-bit cygwin and 64-bit cygwin) when using the cygwin-provided development packages (as mentioned below). 
 
 Since there are no prepackaged builds of clang or llvm for cygwin that do not have this issue, and simply compiling clang leads to #include file search failures, I've written a guide on patching clang using the cygport project's llvm patches.
 
-Sources: 
+References:
 
 \[1\] http://stackoverflow.com/a/21820642
 
 \[2\] https://sourceforge.net/projects/cygwin-ports/
 
+\[3\] https://github.com/Valloric/YouCompleteMe/issues/684
+
 
 ### Prerequisites
-1. gcc --version == 4.9.X. 
+1. `gcc --version == 4.9.X`
   * You can find this in the cygwin setup installer. Just downgrade gcc.
-  * If your cygwin only has gcc >= 5.0, this guide *might* work, but if it fails, try and compile clang > 3.7, using an equivalent version of cygwin-clang.patch, listed in the next step.
-2. Download or copy the cygwin64 boost.python patch from this [gist](https://gist.github.com/bittwiddler1/6fd883de4067d6a1d56a). Place this in ~/.vim/bundle/YouCompleteMe/third_party/ycmd/cpp/ and name it cygwin64.BoostParts.patch
+  * If your cygwin only has `gcc >= 5.0`, this guide *might* work, but if it fails, try and compile `clang > 3.7`, using an equivalent version of `cygwin-clang.patch`, listed in the next step.
+2. Download or copy the cygwin64 boost.python patch from this [gist](https://gist.github.com/bittwiddler1/6fd883de4067d6a1d56a). Place this in `~/.vim/bundle/YouCompleteMe/third_party/ycmd/cpp/` and name it `cygwin64.BoostParts.patch`
 3. Download [3.5.1-cygwin-clang.patch](https://sourceforge.net/p/cygwin-ports/cygwin64-clang/ci/5e3186c8de06b171cd9d5a3e1da58805c15bbf73/tree/3.5.1-cygwin-clang.patch)
-  * If your cygwin installation only provides gcc >= 5, get the latest [here](https://sourceforge.net/p/cygwin-ports/cygwin64-clang/ci/master/tree/)
-4. Grab the llvm-x.y.z and clang-x.y.z sources from the [llvm website](http://llvm.org/releases/download.html)
+  * If your cygwin installation only provides `gcc >= 5`, get the patch for clang > 3.7 [here](https://sourceforge.net/p/cygwin-ports/cygwin64-clang/ci/master/tree/)
+4. Grab the `llvm-x.y.z` and `clang-x.y.z` sources from the [llvm website](http://llvm.org/releases/download.html)
 
 ### Instructions
 1. Untar these sources as follows:
-    $ LLVM_VERSION="x.y.z" # replace x.y.z with your version, such as 3.5.1
-    $ mkdir -pv ~/downloads/src/ && cd ~/downloads/src
-    $ mv <path-to-llvm-tarfile> . && mv <path-to-clang-tarfile> . 
-    $ tar xvf llvm-${LLVM_VERSION}.src.tar.xz  
-    $ cd llvm-${LLVM_VERSION}.src/tools/ && mkdir -pv clang &&  tar xvf ../../cfe-${LLVM_VERSION}.src.tar.xv -C clang --strip-components=1
-    $ cd ..
-    $ patch -p2 < ../${LLVM_VERSION}-cygwin-clang.patch #Patch clang for cygwin
-    $ unset LLVM_VERSION
+```
+$ LLVM_VERSION="x.y.z" # replace x.y.z with your version, such as 3.5.1
+$ mkdir -pv ~/downloads/src/ && cd ~/downloads/src
+$ mv <path-to-llvm-tarfile> . && mv <path-to-clang-tarfile> . 
+$ tar xvf llvm-${LLVM_VERSION}.src.tar.xz  
+$ cd llvm-${LLVM_VERSION}.src/tools/ && mkdir -pv clang &&  tar xvf ../../cfe-${LLVM_VERSION}.src.tar.xv -C clang --strip-components=1
+$ cd ..
+$ patch -p2 < ../${LLVM_VERSION}-cygwin-clang.patch #Patch clang for cygwin
+$ unset LLVM_VERSION
+```
 2. Compile    
-    $ ./configure --enable-optimizations --disable-assertions --enable-shared
-    # If the configure command complains about libffi, install libffi-devel ether through setup-x86_64.exe or apt-cyg and re-run it.
-    $  make && make install # you can also use make -j <number> && make -j <number> install, where <number> is the number of CPU cores you wish to use to compile.
-3. Check that /usr/local/bin/cygclang.dll exists.
-4. Download or copy the cygwin64 boost.python patch from the gist below: Place this in ~/.vim/bundle/YouCompleteMe/third_party/ycmd/cpp/ and name it cygwin64.Boost.Parts.patch
-<script src="https://gist.github.com/bittwiddler1/6fd883de4067d6a1d56a.js"></script>
-5. Compile YCm as follows:
-    $ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
-    $ rm *.dll *.dll.a 
-    $ mkdir -pv cpp/build && cd cpp/
-    $ patch -p2 < cygwin64.BoostParts.patch #fix boost for cygwin64. Might not be necessary in future YCM released
-    $ cd build/
-    $ cmake -DCMAKE_BUILD_TYPE=Release -DUSE_SYSTEM_BOOST=OFF -DEXTERNAL_LIBCLANG_PATH=/usr/local/bin/cygclang.dll ..
-    $ make # replace with make -j <num-of-cores> for speed.
+```
+$ ./configure --enable-optimizations --disable-assertions --enable-shared # If the configure command complains about libffi, install libffi-devel ether through setup-x86_64.exe or apt-cyg and re-run it.
+$  make && make install # you can also use make -j <number> && make -j <number> install, where <number> is the number of CPU cores you wish to use to compile.
+```
+3. Check that `/usr/local/bin/cygclang.dll` exists.
+4. Compile YCM as follows:
+```
+$ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
+$ rm *.dll *.dll.a 
+$ mkdir -pv cpp/build && cd cpp/
+$ patch -p2 < cygwin64.BoostParts.patch #fix boost for cygwin64. Might not be necessary in future YCM released
+$ cd build/
+$ cmake -DCMAKE_BUILD_TYPE=Release -DUSE_SYSTEM_BOOST=OFF -DEXTERNAL_LIBCLANG_PATH=/usr/local/bin/cygclang.dll ..
+$ make # replace with make -j <num-of-cores> for speed.
+```
 6. To test that the ycm_core.dll does not cause any segfaults in python attempt the following:    
-    $ cd ../../ 
-    $ python.exe # Load python prompt
-    Python 2.7.10 (default, Jun  1 2015, 18:05:38)
-    [GCC 4.9.2] on cygwin
-    Type "help", "copyright", "credits" or "license" for more information.
-    >> import ycm_core
+```    
+$ cd ../../ 
+$ python.exe # Load python prompt
+Python 2.7.10 (default, Jun  1 2015, 18:05:38)
+[GCC 4.9.2] on cygwin
+Type "help", "copyright", "credits" or "license" for more information.
+>> import ycm_core
+```
 7. If there are no errors, exit python by typing `quit()` and hitting enter or hit Ctrl-D.
 8. YCM should work fine in cygwin now! Make sure you've set up your global and per-project .ycm_extra_conf files!
 
