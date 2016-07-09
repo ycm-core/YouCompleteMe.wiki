@@ -9,8 +9,12 @@ Here's what you should do:
     sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
-        ruby-dev git
+        python3-dev ruby-dev git
     ```
+
+   (If you know what languages you'll be using, feel free to leave out
+   packages you won't need, e.g. Python2 `python-dev` or Ruby `ruby-dev`.
+   This principle heavily applies to the whole page.)
 
     For Fedora 20, that would be the following:
 
@@ -39,13 +43,21 @@ Here's what you should do:
     On Ubuntu 12.04.2 you probably have to remove these packages as well:
 
     ```sh
-    sudo apt-get remove vim-tiny vim-common vim-gui-common
+    sudo apt-get remove vim-tiny vim-common vim-gui-common vim-nox
     ```
 
 3. Once everything is installed, getting the source is easy.
-   If you're not using vim 7.4,
+
+   Note: If you are using Python, your config directory might have
+   a machine-specific name (e.g. `config-3.5m-x86_64-linux-gnu`).
+   Check in /usr/lib/python[2/3/3.5] to find yours, and change
+   the `python-config-dir` and/or `python3-config-dir` arguments accordingly.
+
+   Also, if you're not using vim 7.4,
    make sure to set the VIMRUNTIMEDIR variable correctly below
-   (for instance, with vim 7.4a, use /usr/share/vim/vim74a):
+   (for instance, with vim 7.4a, use /usr/share/vim/vim74a).
+   Keep in mind that some vim installations are located directly
+   inside /usr/share/vim; adjust to fit your system:
 
     ```sh
     cd ~
@@ -56,6 +68,8 @@ Here's what you should do:
                 --enable-rubyinterp \
                 --enable-pythoninterp \
                 --with-python-config-dir=/usr/lib/python2.7/config \
+                --enable-python3interp \
+                --with-python3-config-dir=/usr/lib/python3.5/config \
                 --enable-perlinterp \
                 --enable-luainterp \
                 --enable-gui=gtk2 --enable-cscope --prefix=/usr
@@ -63,8 +77,11 @@ Here's what you should do:
     sudo make install
     ```
 
+    Add/remove the flags above to fit your setup. For example, you can leave out
+    `enable-luainterp` if you don't plan on writing any Lua.
+
     If you want to be able to easily uninstall the package use `checkinstall`
-    instead of `sudo make install`
+    instead of `sudo make install` (recommended)
 
     ```sh
     sudo apt-get install checkinstall
@@ -87,9 +104,8 @@ Here's what you should do:
     **If you don't get gvim working (on ubuntu 12.04.1 LTS), try changing
     `--enable-gui=gtk2` to `--enable-gui=gnome2`**
 
-    **You may need to add  
-    `--with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu/` to
-    the `configure` call.**
+    If you have problems, double check that you `configure`d using the correct Python config
+    directory, as noted at the beginning of Step 3.
 
     These `configure` and `make` calls assume a Debian-like distro where Vim's
     runtime files directory is placed in `/usr/share/vim/vim74/`,
