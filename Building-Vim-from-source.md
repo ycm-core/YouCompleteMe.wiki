@@ -9,7 +9,7 @@ Here's what you should do:
     sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
-        python3-dev ruby-dev git
+        python3-dev ruby-dev lua5.1 lua5.1-dev git
     ```
 
    (If you know what languages you'll be using, feel free to leave out
