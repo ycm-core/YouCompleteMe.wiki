@@ -53,9 +53,9 @@ Here's what you should do:
    Check in /usr/lib/python[2/3/3.5] to find yours, and change
    the `python-config-dir` and/or `python3-config-dir` arguments accordingly.
 
-   Also, if you're not using vim 7.4,
+   Also, if you're not using vim 8.0,
    make sure to set the VIMRUNTIMEDIR variable correctly below
-   (for instance, with vim 7.4a, use /usr/share/vim/vim74a).
+   (for instance, with vim 8.0a, use /usr/share/vim/vim80a).
    Keep in mind that some vim installations are located directly
    inside /usr/share/vim; adjust to fit your system:
 
@@ -73,7 +73,7 @@ Here's what you should do:
                 --enable-perlinterp \
                 --enable-luainterp \
                 --enable-gui=gtk2 --enable-cscope --prefix=/usr
-    make VIMRUNTIMEDIR=/usr/share/vim/vim74
+    make VIMRUNTIMEDIR=/usr/share/vim/vim80
     sudo make install
     ```
 
@@ -108,7 +108,7 @@ Here's what you should do:
     directory, as noted at the beginning of Step 3.
 
     These `configure` and `make` calls assume a Debian-like distro where Vim's
-    runtime files directory is placed in `/usr/share/vim/vim74/`,
+    runtime files directory is placed in `/usr/share/vim/vim80/`,
     which is not Vim's default. Same thing goes for `--prefix=/usr` in the 
     `configure` call. Those values may need to be different with a Linux 
     distro that is not based on Debian. In such a case, try to remove the 
