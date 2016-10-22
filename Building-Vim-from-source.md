@@ -53,6 +53,9 @@ Here's what you should do:
    Check in /usr/lib/python[2/3/3.5] to find yours, and change
    the `python-config-dir` and/or `python3-config-dir` arguments accordingly.
 
+    Add/remove the flags below to fit your setup. For example, you can leave out
+    `enable-luainterp` if you don't plan on writing any Lua.
+
    Also, if you're not using vim 8.0,
    make sure to set the VIMRUNTIMEDIR variable correctly below
    (for instance, with vim 8.0a, use /usr/share/vim/vim80a).
@@ -74,19 +77,21 @@ Here's what you should do:
                 --enable-luainterp \
                 --enable-gui=gtk2 --enable-cscope --prefix=/usr
     make VIMRUNTIMEDIR=/usr/share/vim/vim80
-    sudo make install
     ```
 
-    Add/remove the flags above to fit your setup. For example, you can leave out
-    `enable-luainterp` if you don't plan on writing any Lua.
-
-    If you want to be able to easily uninstall the package use `checkinstall`
-    instead of `sudo make install` (recommended)
+    If you want to be able to easily uninstall vim use `checkinstall`.
 
     ```sh
     sudo apt-get install checkinstall
-    cd vim
+    cd ~/vim
     sudo checkinstall
+    ```
+
+    Otherwise, you can use `make` to install.
+
+    ```sh
+    cd ~/vim
+    sudo make install
     ```
 
     Set vim as your default editor with `update-alternatives`.
