@@ -12,6 +12,8 @@ Here's what you should do:
         python3-dev ruby-dev lua5.1 lua5.1-dev libperl-dev git
     ```
 
+    On Ubuntu 16.04, `liblua5.1-dev` is the lua dev package name not `lua5.1-dev`.
+
    (If you know what languages you'll be using, feel free to leave out
    packages you won't need, e.g. Python2 `python-dev` or Ruby `ruby-dev`.
    This principle heavily applies to the whole page.)
@@ -78,6 +80,7 @@ Here's what you should do:
                 --enable-gui=gtk2 --enable-cscope --prefix=/usr
     make VIMRUNTIMEDIR=/usr/share/vim/vim80
     ```
+    On Ubuntu 16.04, Python support was not working due to enabling both Python2 and Python3. Read [answer by chirinosky](http://stackoverflow.com/questions/23023783/vim-compiled-with-python-support-but-cant-see-sys-version) for workaround.
 
     If you want to be able to easily uninstall vim use `checkinstall`.
 
