@@ -82,6 +82,8 @@ Here's what you should do:
     ```
     On Ubuntu 16.04, Python support was not working due to enabling both Python2 and Python3. Read [answer by chirinosky](http://stackoverflow.com/questions/23023783/vim-compiled-with-python-support-but-cant-see-sys-version) for workaround.
 
+    In practice, Python2 and Python3 are not working at the same time on Ubuntu 14.04.5 LTS. Choose one of them is OK. 
+
     If you want to be able to easily uninstall vim use `checkinstall`.
 
     ```sh
