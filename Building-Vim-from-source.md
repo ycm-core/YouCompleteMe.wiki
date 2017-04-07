@@ -127,5 +127,4 @@ Here's what you should do:
     `--prefix` variable in the `configure` call and the `VIMRUNTIMEDIR` in the
     `make` call (in other words, go with the defaults).
 
-    If you get stuck, here's some [other useful information on building Vim]
-    (http://vim.wikia.com/wiki/Building_Vim).
+    If you get stuck, here's some [other useful information on building Vim](http://vim.wikia.com/wiki/Building_Vim).
