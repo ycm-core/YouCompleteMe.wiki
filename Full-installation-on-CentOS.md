@@ -73,14 +73,14 @@ yum install epel-release
 * Build LLVM from source (yay): http://llvm.org/docs/GettingStarted.html#git-mirror
   * sync at least: llvm  (into llvm/). clang (into llvm/tools/clang/)
   * check out the latest released version tag
-  * note: this takes _forever_ - i would recommend using github.com/llvm-mirrorinstead (or just grab a source tarball)
+  * note: this takes _forever_ - i would recommend using https://github.com/llvm-mirror/llvm (or just grab a [source tarball](https://github.com/llvm-mirror/llvm/archive/master.zip))
 
 ```
     yum install cmake3
     cd llvm
     mkdir build
     cd build
-    cmake -G "Unix Makefiles" \
+    cmake3 -G "Unix Makefiles" \
        -DCMAKE_BUILD_TYPE=Release \
        -DCMAKE_INSTALL_PREFIX=`pwd`/../root ../
     make -j 8 ;# wait another lifetime
