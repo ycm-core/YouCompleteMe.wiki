@@ -79,7 +79,9 @@ Here's what you should do:
                 --with-python3-config-dir=/usr/lib/python3.5/config \
                 --enable-perlinterp=yes \
                 --enable-luainterp=yes \
-                --enable-gui=gtk2 --enable-cscope --prefix=/usr/local
+                --enable-gui=gtk2 \
+                --enable-cscope \
+                --prefix=/usr/local
     make VIMRUNTIMEDIR=/usr/local/share/vim/vim80
     ```
     On Ubuntu 16.04, Python support was not working due to enabling both Python2 and Python3. Read [answer by chirinosky](http://stackoverflow.com/questions/23023783/vim-compiled-with-python-support-but-cant-see-sys-version) for workaround.
