@@ -6,7 +6,7 @@ Here's what you should do:
    that would be the following:
 
     ```sh
-    sudo apt-get install libncurses5-dev libgnome2-dev libgnomeui-dev \
+    sudo apt install libncurses5-dev libgnome2-dev libgnomeui-dev \
         libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
         libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
         python3-dev ruby-dev lua5.1 lua5.1-dev libperl-dev git
@@ -39,13 +39,13 @@ Here's what you should do:
 2. Remove vim if you have it already.
 
     ```sh
-    sudo apt-get remove vim vim-runtime gvim
+    sudo apt remove vim vim-runtime gvim
     ```
 
     On Ubuntu 12.04.2 you probably have to remove these packages as well:
 
     ```sh
-    sudo apt-get remove vim-tiny vim-common vim-gui-common vim-nox
+    sudo apt remove vim-tiny vim-common vim-gui-common vim-nox
     ```
 
 3. Once everything is installed, getting the source is easy.
@@ -91,7 +91,7 @@ Here's what you should do:
     If you want to be able to easily uninstall vim use `checkinstall`.
 
     ```sh
-    sudo apt-get install checkinstall
+    sudo apt install checkinstall
     cd ~/vim
     sudo checkinstall
     ```
