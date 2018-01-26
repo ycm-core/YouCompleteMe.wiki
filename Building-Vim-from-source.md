@@ -55,7 +55,13 @@ Here's what you should do:
    Check in /usr/lib/python[2/3/3.5] to find yours, and change
    the `python-config-dir` and/or `python3-config-dir` arguments accordingly.
 
-   Note for Ubuntu 14.04 (Trusty) users: You can only use Python 2 or Python 3. If you try to compile vim with both `python-config-dir` and `python3-config-dir`, it will give you an error `YouCompleteMe unavailable: requires Vim compiled with Python (2.6+ or 3.3+) support`.
+   Note for Ubuntu users: You can only use Python 2 or Python 3. 
+If you try to compile vim with both `python-config-dir` and `python3-config-dir`, 
+YouCompleteMe will give you an error `YouCompleteMe unavailable: requires Vim compiled 
+with Python (2.6+ or 3.3+) support`, when you start `VIM`.
+
+    On Ubuntu 16.04, Python support was not working due to enabling 
+both Python2 and Python3. Read [answer by chirinosky](http://stackoverflow.com/questions/23023783/vim-compiled-with-python-support-but-cant-see-sys-version) for workaround.
 
     Add/remove the flags below to fit your setup. For example, you can leave out
     `enable-luainterp` if you don't plan on writing any Lua.
@@ -84,10 +90,6 @@ Here's what you should do:
                 --prefix=/usr/local
     make VIMRUNTIMEDIR=/usr/local/share/vim/vim80
     ```
-    On Ubuntu 16.04, Python support was not working due to enabling both Python2 and Python3. Read [answer by chirinosky](http://stackoverflow.com/questions/23023783/vim-compiled-with-python-support-but-cant-see-sys-version) for workaround.
-
-    In practice, Python2 and Python3 are not working at the same time on Ubuntu 14.04.5 LTS. Choosing one of them is OK. 
-
     If you want to be able to easily uninstall vim use `checkinstall`.
 
     ```sh
