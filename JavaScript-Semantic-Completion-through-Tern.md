@@ -88,6 +88,14 @@ define( [ 'mylib/file1', 'anotherlib/anotherfile' ], function( f1, f2 ) {
 } );
 ```
 
+### FAQ
+
+#### When I open a JavaScript file, I get an annoying warning about `.tern-project` file
+
+Read the instructions above. If this is still really annoying, and you have a good reason
+not to have a `.tern-project` file, create an empty `.tern-config` file in your home
+directory and YCM will stop complaining.
+
 [restartserver-subcommand]: https://github.com/Valloric/YouCompleteMe#the-restartserver-subcommand
 [npm-install]: https://docs.npmjs.com/getting-started/installing-node
 [Tern]: http://ternjs.net
