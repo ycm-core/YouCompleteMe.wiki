@@ -12,17 +12,24 @@ Here's a sequence of steps that worked on Windows 8 x64. These instructions buil
 5. Install [Vundle][vundle-win].
 6. Install YouCompleteMe using Vundle.
 8. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\CMakeLists.txt` and add the following lines:
-    `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`
-    `add_definitions(-DBOOST_PYTHON_SOURCE)`
-    `add_definitions(-DBOOST_THREAD_BUILD_DLL)`
-    `add_definitions(-DMS_WIN64)`
+
+```
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")
+add_definitions(-DBOOST_PYTHON_SOURCE)
+add_definitions(-DBOOST_THREAD_BUILD_DLL)
+add_definitions(-DMS_WIN64)
+```
+
 9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\ycm\ycm_core.cpp` and comment out the last three lines so they look like this:
-    `// namespace boost {`
-    `// void tss_cleanup_implemented() {}`
-    `// };`
+
+```
+// namespace boost {
+// void tss_cleanup_implemented() {}
+// };
+```
+
 7. Create a `build` directory and `cd` into it.
-10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
-    `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"`
+10. Run `cmake -G "MinGW Makefiles" . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it: `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"`
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
@@ -39,17 +46,24 @@ Here's a sequence of steps that worked on Windows 7 x64. These instructions buil
 7. Install:
     * [Vundle][vundle-win] and install YouCompleteMe using Vundle
     * **OR** [Pathogen], make dir in `vimfiles\bundle\YouCompleteMe`, `cd` in `Git Bash` into it and run:
-    `git clone https://github.com/Valloric/YouCompleteMe .`
-    `git submodule update --init --recursive`
+
+```
+git clone https://github.com/Valloric/YouCompleteMe .
+git submodule update --init --recursive
+```
+
 8. Replace file `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
 9. Edit `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp\CMakeLists.txt` and add the following lines:
-    `set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")`
-    `add_definitions(-DBOOST_PYTHON_SOURCE)`
-    `add_definitions(-DBOOST_THREAD_BUILD_DLL)`
-    `add_definitions(-DMS_WIN64)`
+
+```
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -include cmath")
+add_definitions(-DBOOST_PYTHON_SOURCE)
+add_definitions(-DBOOST_THREAD_BUILD_DLL)
+add_definitions(-DMS_WIN64)
+```
+
 10. Create a `build` directory and `cd` into it.
-11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it:
-    `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"`
+11. Run `cmake -G "MinGW Makefiles" -DPATH_TO_LLVM_ROOT=C:\LLVM . %USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd\cpp`. If you have ever renamed the MinGW's make program (originally `mingw32-make.exe`), then you should probably add the following argument to let cmake know where to find it: `-D"CMAKE_MAKE_PROGRAM:PATH=C:/MinGW64/bin/NAME-OF-YOUR-MAKE.exe"`
 12. Run `mingw32-make ycm_support_libs` (Don't worry about the `32` in that command)
 13. (Obsolete) Copy `ycm_core.pyd`, `ycm_client_support.pyd`, and `libclang.dll` from `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\third_party\ycmd` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
@@ -89,6 +103,7 @@ References:
 
 ### Instructions
 1. Compile YCM as follows:
+
 ```
 $ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
 $ rm *.dll *.dll.a 
@@ -98,7 +113,9 @@ $ cd build/
 $ cmake -DCMAKE_BUILD_TYPE=Release  ..
 $ make # replace with make -j <num-of-cores> for speed.
 ```
+
 2. To test that the ycm_core.dll does not cause any segfaults in python attempt the following:
+
 ```
 $ cd ../../
 $ python.exe # Load python prompt
@@ -107,6 +124,7 @@ Python 2.7.10 (default, Jun  1 2015, 18:05:38)
 Type "help", "copyright", "credits" or "license" for more information.
 >> import ycm_core
 ```
+
 3. If there are no errors, exit python by typing `quit()` and hitting enter or hit Ctrl-D.
 4. YCM should work fine in cygwin now! Make sure you've set up your global and per-project .ycm_extra_conf files!
 
@@ -139,6 +157,7 @@ References:
 
 ### Instructions
 1. Untar these sources as follows:
+
 ```
 $ LLVM_VERSION="x.y.z" # replace x.y.z with your version, such as 3.5.1
 $ mkdir -pv ~/downloads/src/ && cd ~/downloads/src
@@ -149,13 +168,17 @@ $ cd ..
 $ patch -p2 < ../${LLVM_VERSION}-cygwin-clang.patch #Patch clang for cygwin
 $ unset LLVM_VERSION
 ```
+
 2. Compile
+
 ```
 $ ./configure --enable-optimizations --disable-assertions --enable-shared # If the configure command complains about libffi, install libffi-devel ether through setup-x86_64.exe or apt-cyg and re-run it.
 $  make && make install # you can also use make -j <number> && make -j <number> install, where <number> is the number of CPU cores you wish to use to compile.
 ```
+
 3. Check that `/usr/local/bin/cygclang.dll` exists.
 4. Compile YCM as follows:
+
 ```
 $ cd ~/.vim/bundle/YouCompleteMe/third_party/ycmd/
 $ rm *.dll *.dll.a 
@@ -165,7 +188,9 @@ $ cd build/
 $ cmake -DCMAKE_BUILD_TYPE=Release -DUSE_SYSTEM_BOOST=OFF -DEXTERNAL_LIBCLANG_PATH=/usr/local/bin/cygclang.dll ..
 $ make # replace with make -j <num-of-cores> for speed.
 ```
+
 6. To test that the ycm_core.dll does not cause any segfaults in python attempt the following:
+
 ```
 $ cd ../../ 
 $ python.exe # Load python prompt
@@ -174,6 +199,7 @@ Python 2.7.10 (default, Jun  1 2015, 18:05:38)
 Type "help", "copyright", "credits" or "license" for more information.
 >> import ycm_core
 ```
+
 7. If there are no errors, exit python by typing `quit()` and hitting enter or hit Ctrl-D.
 8. YCM should work fine in cygwin now! Make sure you've set up your global and per-project .ycm_extra_conf files!
 
