@@ -89,7 +89,7 @@ cd vim
 
 
 
-make VIMRUNTIMEDIR=/usr/local/share/vim/vim81
+make VIMRUNTIMEDIR=/usr/local/share/vim/vim82
 ```
 
 On CentOS7(x86_64), change `--with-python-config-dir=/usr/lib/python2.7/config` to `--with-python-config-dir=/lib64/python2.7/config`.
