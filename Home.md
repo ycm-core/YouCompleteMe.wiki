@@ -4,4 +4,4 @@ If you aren't running at least Vim 7.4.1578, you'll need to build Vim from sourc
 * [[Full installation on CentOS]]
 * [[JavaScript Semantic Completion through Tern]]
 * [[Windows Installation Guide for Unix‐like Environments]]
-* [[FAQ]]
+* [[FAQ - table of contents]]
