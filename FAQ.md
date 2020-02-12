@@ -69,7 +69,7 @@ Also, you may want to run the `:YcmDebugInfo` command; it will make YCM spew out
 various debugging information, including the YCM and [ycmd][] logfile paths and
 the compile flags for the current file if the file is a C-family language file
 and you have compiled in Clang support. Logfiles can be opened in the editor
-using [the `:YcmToggleLogs` command](https://github.com/ycm-core/YouCompleteMe#the-ycmtogglelogs-command).
+using [the `:YcmToggleLogs` command](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#the-ycmtogglelogs-command).
 
 ### Sometimes it takes much longer to get semantic completions than normal
 
@@ -172,7 +172,7 @@ This means that the server is trying to load a version of libclang that is too
 old. You need at least libclang 9.0.0. We recommend running the `install.py`
 script without `--system-libclang` or downloading the [latest prebuilt binaries
 from llvm.org][clang-download] when going through the [full installation
-guide](https://github.com/ycm-core/YouCompleteMe#full-installation-guide).
+guide](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#full-installation-guide).
 
 ### I get `Fatal Python error: PyThreadState_Get: no current thread` on startup
 
@@ -405,7 +405,7 @@ EOF
 **No.** Both the Vim client and the [ycmd server][ycmd] run on Python 2 or 3. If
 you are talking about code completion in a project, you can configure the Python
 used for your project through a `.ycm_extra_conf.py` file. See [the Python
-Semantic Completion section](https://github.com/ycm-core/YouCompleteMe#python-semantic-completion) for more details.
+Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for more details.
 
 ### On Windows I get `E887: Sorry, this command is disabled, the Python's site module could not be loaded`
 
@@ -428,7 +428,7 @@ def Settings(**kwargs):
   }
 ```
 
-See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe#python-semantic-completion) for
+See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for
 more details.
 
 ### I want to defer loading of YouCompleteMe until after Vim finishes booting
@@ -469,7 +469,7 @@ def Settings(**kwargs):
   }
 ```
 
-See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe#python-semantic-completion) for
+See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for
 more details.
 
 ### Automatic import insertion after selecting a completion breaks undo
