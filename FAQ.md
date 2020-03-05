@@ -12,28 +12,6 @@ But fear not, you should be able to tweak your extra conf files to continue
 working by using the `g:ycm_extra_conf_vim_data` option. See the docs on that
 option for details.
 
-### I get `ImportError` exceptions that mention `PyInit_ycm_core` or `initycm_core`
-
-These errors are caused by building the YCM native libraries for Python 2 and
-trying to load them into a Python 3 process (or the other way around).
-
-For instance, if building for Python 2 but loading in Python 3:
-
-```
-ImportError: dynamic module does not define init function (PyInit_ycm_core)
-```
-
-If building for Python 3 but loading in Python 2:
-
-```
-ImportError: dynamic module does not define init function (initycm_core)
-```
-
-Setting the `g:ycm_server_python_interpreter` option to force the use of a
-specific Python interpreter for `ycmd` is usually the easiest way to solve the
-problem. Common values for that option are `/usr/bin/python` and
-`/usr/bin/python3`.
-
 ### I get a linker warning regarding `libpython` on macOS when compiling YCM
 
 If the warning is `ld: warning: path '/usr/lib/libpython2.7.dylib' following -L
@@ -70,17 +48,6 @@ various debugging information, including the YCM and [ycmd][] logfile paths and
 the compile flags for the current file if the file is a C-family language file
 and you have compiled in Clang support. Logfiles can be opened in the editor
 using [the `:YcmToggleLogs` command](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#the-ycmtogglelogs-command).
-
-### Sometimes it takes much longer to get semantic completions than normal
-
-This means that libclang (which YCM uses for C-family semantic completion)
-failed to pre-compile your file's preamble. In other words, there was an error
-compiling some of the source code you pulled in through your header files. I
-suggest calling the `:YcmDiags` command to see what they were.
-
-Bottom line, if libclang can't pre-compile your file's preamble because there
-were errors in it, you're going to get slow completions because there's no AST
-cache.
 
 ### YCM auto-inserts completion strings I don't want!
 
@@ -147,24 +114,6 @@ This will force the paths to the Python include directory and the Python library
 to use. You may need to set these flags to something else, but you need to make
 sure you use the same version of Python that your Vim binary is built against,
 which is highly likely to be the system's default Python.
-
-### I get `libpython2.7.a [...] relocation R_X86_64_32` when compiling
-
-The error is usually encountered when compiling YCM on Centos or RHEL. The full
-error looks something like the following:
-
-```
-/usr/bin/ld: /usr/local/lib/libpython2.7.a(abstract.o): relocation R_X86_64_32 against `a local symbol' can not be used when making a shared object; recompile with -fPIC
-```
-
-It's possible to get a slightly different error that's similar to the one above.
-Here's the problem and how you solve it:
-
-Your `libpython2.7.a` was not compiled with `-fPIC` so it can't be linked into
-`ycm_core.so`.  Use the `-DPYTHON_LIBRARY=` CMake flag to point it to a `.so`
-version of libpython on your machine (for instance,
-`-DPYTHON_LIBRARY=/usr/lib/libpython2.7.so`). Naturally, this means you'll have
-to go through the full installation guide by hand.
 
 ### I see `undefined symbol: clang_getCompletionFixIt` in the server logs.
 
@@ -257,34 +206,6 @@ manually triggering the `FileType` autocommand:
 :doautocmd FileType
 ```
 
-### Why isn't YCM just written in plain VimScript, FFS?
-
-Because of the identifier completion engine and subsequence-based filtering.
-Let's say you have _many_ dozens of files open in a single Vim instance (I often
-do); the identifier-based engine then needs to store thousands (if not tens of
-thousands) of identifiers in its internal data-structures. When the user types,
-YCM needs to perform subsequence-based filtering on _all_ of those identifiers
-(every single one!) in less than 10 milliseconds.
-
-I'm sorry, but that level of performance is just plain impossible to achieve
-with VimScript. I've tried, and the language is just too slow. No, you can't get
-acceptable performance even if you limit yourself to just the identifiers in the
-current file and simple prefix-based filtering.
-
-### Why does YCM demand such a recent version of Vim?
-
-YCM needs a version of Vim with the timers feature to achieve full
-asynchronicity. This feature is available since Vim 7.4.1578.
-
-YCM provides powerful new functionality like signature help by using new
-features in Vim such as popup windows, and new APIs such as `pum_getpos`. This
-requires Vim 8.1.1875 and we strongly recommend using this version or later.
-
-### Nasty bugs happen if I have the `vim-autoclose` plugin installed
-
-Use the [delimitMate][] plugin instead. It does the same thing without
-conflicting with YCM.
-
 ### Is there some sort of YCM mailing list? I have questions
 
 If you have questions about the plugin or need help, please use the
@@ -319,42 +240,6 @@ something more convenient. On a QWERTY keyboard, a good pick for the `<esc>` map
 is `inoremap jk <Esc>`. This is right on the home row, it's an incredibly rare
 digraph in English and if you ever need to type those two chars in sequence in
 insert mode, you just type `j`, then wait 500ms, then type `k`.
-
-### Why did YCM stop using Syntastic for diagnostics display?
-
-Previously, YCM would send any diagnostics it would receive from the libclang
-semantic engine to Syntastic for display as signs in the gutter, red squiggles
-etc. Today, YCM uses its own code to do that.
-
-Using Syntastic for this was always a kludge. Syntastic assumes its "checker"
-plugins behave in a certain way; those assumptions have never fit YCM. For
-instance, YCM continuously recompiles your code in the background for C-family
-languages and tries to push new diagnostics to the user as fast as possible,
-even while the user types.
-
-Syntastic assumes that a checker only runs on file save ("active" mode) or even
-less frequently, when the user explicitly invokes it ("passive" mode). This
-mismatch in assumptions causes performance problems since Syntastic code isn't
-optimized for this use case of constant diagnostic refreshing.
-
-Poor support for this use case also led to crash bugs in Vim caused by
-Syntastic-Vim interactions ([issue #593][issue-593]) and other problems, like
-random Vim flickering. Attempts were made to resolve these issues in
-Syntastic, but ultimately some of them failed (for various reasons).
-
-Implementing diagnostic display code directly in YCM resolves all of these
-problems. Performance also improved substantially since the relevant code is now
-written in Python instead of VimScript (which is very slow) and is tailored only
-for YCM's use-cases. We were also able to introduce new features in this area
-since we're now not limited to the Syntastic checker API.
-
-We've tried to implement this in the most backwards-compatible way possible; YCM
-options that control diagnostic display fall back to Syntastic options that
-control the same concepts if the user has those set.
-
-Still, some Syntastic-specific configuration you might have had might not
-be supported by the new code. Please file issues on the tracker in such
-cases; if we find the request to be reasonable, we'll find a way to address it.
 
 ### Completion doesn't work with the C++ standard library headers
 
@@ -399,13 +284,6 @@ path = [folder for folder in path if not contains_msvcr_lib(folder)]
 os.environ['PATH'] = ';'.join(path)
 EOF
 ```
-
-### I hear that YCM only supports Python 2, is that true?
-
-**No.** Both the Vim client and the [ycmd server][ycmd] run on Python 2 or 3. If
-you are talking about code completion in a project, you can configure the Python
-used for your project through a `.ycm_extra_conf.py` file. See [the Python
-Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for more details.
 
 ### On Windows I get `E887: Sorry, this command is disabled, the Python's site module could not be loaded`
 
@@ -494,10 +372,8 @@ autocmd CmdwinEnter * inoremap <expr><buffer> <TAB>
 [exuberant-ctags]: http://ctags.sourceforge.net/
 [ctags-format]: http://ctags.sourceforge.net/FORMAT
 [universal-ctags]: https://github.com/universal-ctags/ctags
-[delimitMate]: https://github.com/Raimondi/delimitMate
 [ycm-users]: https://groups.google.com/forum/?hl=en#!forum/ycm-users
 [issue-303]: https://github.com/Valloric/YouCompleteMe/issues/303
-[issue-593]: https://github.com/Valloric/YouCompleteMe/issues/593
 [identify-R6034-cause]: http://stackoverflow.com/questions/14552348/runtime-error-r6034-in-embedded-python-application/34696022
 [vim_win-python2.7.11-bug]: https://github.com/vim/vim/issues/717
 [vim_win-python2.7.11-bug_workaround]: https://github.com/vim/vim-win32-installer/blob/a27bbdba9bb87fa0e44c8a00d33d46be936822dd/appveyor.bat#L86-L88
