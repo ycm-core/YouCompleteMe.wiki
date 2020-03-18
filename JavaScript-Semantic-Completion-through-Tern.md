@@ -96,6 +96,29 @@ Read the instructions above. If this is still really annoying, and you have a go
 not to have a `.tern-project` file, create an empty `.tern-config` file in your home
 directory and YCM will stop complaining.
 
+#### What's the difference between this and `tsserver` ?
+
+The default semantic engine used by YCM for JavaScript is `tsserver` - the server that is
+part of the TypeScript language. This has pretty good support for JavaScript and has
+additional features like diagnostics, refactoring and signature help. For many users, this
+is a strict advantage.
+
+However, historically, JavaScript support in YCM used Tern (these instructions), and we
+wanted to keep unofficial support for it because;
+
+- we don't want to break existing user setups
+- Tern has more flexible inference engine than tsserver (e.g. see https://github.com/ycm-core/YouCompleteMe/issues/3625#event-3140989649)
+
+#### Why did you switch to `tsserver`?
+
+Tern is no longer maintained, and (as described in the previous answer) `tsserver` has more functionality than Tern in certain areas.
+
+#### How do I choose between `tsserver` and Tern?
+
+If you're already using Tern and it's working for you, there's no need to change, but we won't be updating the support for Tern further.
+
+Otherwise, use tsserver. If you have problems such as [these](https://github.com/ycm-core/YouCompleteMe/issues/3625#event-3140989649), switch to Tern and see if that's better for you.
+
 [restartserver-subcommand]: https://github.com/Valloric/YouCompleteMe#the-restartserver-subcommand
 [npm-install]: https://docs.npmjs.com/getting-started/installing-node
 [Tern]: http://ternjs.net
