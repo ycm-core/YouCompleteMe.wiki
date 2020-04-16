@@ -90,5 +90,5 @@ yum install epel-release
 * Now, when building YCM, use the following command (adjust paths for your environment):
 
 ```
-EXTRA_CMAKE_ARGS="-DPATH_TO_LLVM_ROOT=$HOME/llvm/root" ./install.py --all --system-libclang
+EXTRA_CMAKE_ARGS="-DEXTERNAL_LIBCLANG_PATH=/path/to/libclang.so" ./install.py --all
 ```
