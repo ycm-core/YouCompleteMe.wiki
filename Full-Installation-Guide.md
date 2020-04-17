@@ -134,7 +134,24 @@ process.
     You need to change `/path/to/clangd` with the path of binary you downloaded
     in step 3.
 
-5.  *This step is optional.*
+5.  Install `watchdog` library
+
+    The `watchdog` dependency is located in `YouCompleteMe/third_party/ycmd/third_party/watchdog_deps/watchdog/`.
+
+5.1. For users with `setuptools` available
+
+    Go to the `watchdog` directory, remove `build/lib3` and run
+    `python setup.py build --build-base=build/3 --build-lib=build/lib3`.
+    This is the recommended option, especially on macOS.
+
+5.2. Install `watchdog` when `setuptools` isn't available
+
+    Go to the `watchdog` directory, remove the `build/lib3` directory and them copy the entire `src/watchdog`
+    into `build/lib3`.
+
+    On macOS this means that `watchdog` won't be able to use the faster `fsevents` API and will fallback to `kqueue`.
+
+6.  *This step is optional.*
 
     Build the [regex][] module for improved Unicode support and better
     performance with regular expressions. The procedure is similar to compiling
@@ -148,7 +165,7 @@ process.
 
     where `<generator>` is the same generator used in the previous step.
 
-6.  Set up support for additional languages, as desired:
+7.  Set up support for additional languages, as desired:
 
     - C# support: install [Mono on non-Windows platforms][mono-install].
       Navigate to `YouCompleteMe/third_party/ycmd/third_party/omnisharp-roslyn`.
