@@ -335,7 +335,7 @@ down after 30 minutes.
 
 Anaconda is often incompatible with the pre-built libclang used by YCM
 and therefore is not supported. The recommended way to solve this is to run
-`/path/to/real/python install.py` (for example `/usr/bin/python install.py`).
+`/path/to/real/python3 install.py` (for example `/usr/bin/python3 install.py`).
 
 If you want completion in Anaconda projects, point the `interpreter_path` option
 in your `.ycm_extra_conf.py` file to the path of your Anaconda Python e.g.
