@@ -67,3 +67,11 @@ only see entries for the correct locations:
 
 * `/path/to/YCM/plugin/youcompleteme.vim`
 * `/path/to/YCM/autoload/youcompleteme.vim`
+
+## Try with the minimal vimrc
+
+Instructions in [CONTRIBUTING.md](https://github.com/ycm-core/YouCompleteMe/blob/master/CONTRIBUTING.md)
+
+### Try with one of the minimal test projects
+
+There are example projects that are used by our test cases in `/path/to/YCM/third_party/ycmd/ycmd/tests/<language>/testdata`. Try to see if you get reasonable results when loading one of the test files in there, and using the minimal vimrc. This rules out your project and your vim config.
