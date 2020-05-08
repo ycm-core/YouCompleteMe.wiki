@@ -54,7 +54,7 @@ Common errors include:
 | Others                                               | An incompatible or broken python environment                                                      | Fix your python environment                                                                             |
 | `cannot find symbol ....so`                          | Running an OS that's not compatible with pre-built libclang or clangd (e.g. RHEL 6, Ubuntu 14.04) | Build clangd or libclang from source                                                                    |
 
-Finally, in vim, check `:filter youconmpleteme scriptnames`. Ensure that you
+Finally, in vim, check `:filter youcompleteme scriptnames`. Ensure that you
 only see entries for the correct locations:
 
 * `/path/to/YCM/plugin/youcompleteme.vim`
