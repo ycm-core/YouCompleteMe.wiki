@@ -18,6 +18,8 @@ to fix.
 
 # Troubleshooting
 
+## Check installation
+
 First, if you used the "full" installation guide, then we recommend using
 `install.py` for almost all use-cases. If you needed to build libclang from
 source, then, we still recommend using `install.py`:
@@ -26,6 +28,10 @@ source, then, we still recommend using `install.py`:
 $ EXTRA_CMAKE_ARGS='-DPATH_TO_LLVM_ROOT=/path/to/your/llvm' ./install.py
 --system-libclang ...
 ```
+
+If you need to get through a corporate proxy, that's possible too: [here's an example](https://gist.github.com/puremourning/6aeb88b5a100bb6eb5dd11dbaf82dcbb)
+
+## Check that ycmd can start manually
 
 The best way to validate installation is to do this:
 
@@ -53,6 +59,8 @@ Common errors include:
 | No error                                             | Using the wrong python to run ycmd                                                                | don't set `g:ycm_server_python_interpreter`, let YCM work it out                                        |
 | Others                                               | An incompatible or broken python environment                                                      | Fix your python environment                                                                             |
 | `cannot find symbol ....so`                          | Running an OS that's not compatible with pre-built libclang or clangd (e.g. RHEL 6, Ubuntu 14.04) | Build clangd or libclang from source                                                                    |
+
+## Check YCM installation
 
 Finally, in vim, check `:filter youcompleteme scriptnames`. Ensure that you
 only see entries for the correct locations:
