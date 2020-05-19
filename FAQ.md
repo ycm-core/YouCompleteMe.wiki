@@ -196,6 +196,18 @@ g:UltiSnipsJumpForwardTrigger
 g:UltiSnipsJumpBackwardTrigger
 ```
 
+For example, this works well:
+
+```viml
+" UltiSnips triggering :
+"  - ctrl-j to expand
+"  - ctrl-j to go to next tabstop
+"  - ctrl-k to go to previous tabstop
+let g:UltiSnipsExpandTrigger = '<C-j>'
+let g:UltiSnipsJumpForwardTrigger = '<C-j>'
+let g:UltiSnipsJumpBackwardTrigger = '<C-k>'
+```
+
 ### Snippets added with `:UltiSnipsAddFiletypes` do not appear in the popup menu
 
 For efficiency, YCM only fetches UltiSnips snippets in specific scenarios like
