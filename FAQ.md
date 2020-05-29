@@ -1,16 +1,42 @@
-### I used to be able to `import vim` in `.ycm_extra_conf.py`, but now can't
+### I'm only getting `[ID]` suggestions... Where is `printf` ?
 
-YCM was rewritten to use a client-server architecture where most of the logic is
-in the [ycmd server][ycmd]. So the magic `vim` module you could have previously
-imported in your `.ycm_extra_conf.py` files doesn't exist anymore.
+TL;DR: Hit `<Ctrl-Space>`. See https://github.com/ycm-core/YouCompleteMe#the-gycm_semantic_triggers-option
 
-To be fair, importing the magic `vim` module in extra conf files was never
-supported in the first place; it only ever worked by accident and was never a
-part of the extra conf API.
+YCM only queries the semantic engine after a trigger. Usually this is a
+language-specific trigger like `abc.` in many languages. The trigger here
+is `.`. This works well for most things, and the `[ID]` (identifier - basically
+words) suggestions fill the gap.
 
-But fear not, you should be able to tweak your extra conf files to continue
-working by using the `g:ycm_extra_conf_vim_data` option. See the docs on that
-option for details.
+For some languages, like C, there are very many semantic options at the "top"
+level scope, such as `printf` etc. for these, you can type `<Ctrl-Space>` in
+insert mode to force YCM to request semantic completion from the semantic 
+engine.
+
+To customise the triggers, see https://github.com/ycm-core/YouCompleteMe#the-gycm_semantic_triggers-option.
+
+### How do I configure YCM to always use semantic completion?
+
+Here's an example which tells YCM to trigger semantic completion after
+typing 3 "word" characters or an `_` character.
+
+This works well for C and similar languages:
+
+```viml
+let g:ycm_semantic_triggers =  {
+  \   'c,cpp,objc': [ 're!\w{3}', '_' ],
+  \ }
+```
+
+To request semantic completion for any word-character in any language:
+
+```viml
+let g:ycm_semantic_triggers =  {
+  \   '*': [ 're!\w' ],
+  \ }
+```
+
+However, this is discouraged.
+
 
 ### I get a linker warning regarding `libpython` on macOS when compiling YCM
 
@@ -19,6 +45,8 @@ not a directory`, then feel free to ignore it; it's caused by a limitation of
 CMake and is not an issue. Everything should still work fine.
 
 ### I get a weird window at the top of my file when I use the semantic engine
+
+TL;DR: set completeopt+=popup (see :help completeopt)
 
 This is Vim's `preview` window. Vim uses it to show you extra information about
 something if such information is available. YCM provides Vim with such extra
