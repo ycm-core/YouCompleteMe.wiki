@@ -9,7 +9,7 @@ If you aren't running at least Vim 7.4.1578, you'll need to build Vim from sourc
 
 # Deprecated features
 
-These features are legacy and only maintained so as not to break existing users. They may also offer benefits the the defaults don't in rare cases.
+These features are legacy and only maintained so as not to break existing users. They may also offer benefits the defaults don't in rare cases.
 
 * [[JavaScript Semantic Completion through Tern]]
 * [[C family Semantic Completion through libclang]]
