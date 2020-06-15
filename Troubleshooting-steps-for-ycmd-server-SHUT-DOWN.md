@@ -47,7 +47,7 @@ serving on http://localhost:<some port>
 If this appears to work, then you probably have
 `g:ycm_server_python_interpreter` set, remove that from your `vimrc` and retry.
 
-Otherwise, check `<output>`, it should say something about why it wasn't
+Otherwise, check output, it should say something about why it wasn't
 possible to start up ycmd. (The `serving on...` output is what you should see if everything works.)
 
 Common errors include:
