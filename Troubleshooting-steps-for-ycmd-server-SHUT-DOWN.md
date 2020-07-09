@@ -18,22 +18,40 @@ to fix.
 
 # Troubleshooting
 
-## Check installation
+## Try rebuild
 
-First, if you used the "full" installation guide, then we recommend using
-`install.py` for almost all use-cases. If you needed to build libclang from
-source, then, we still recommend using `install.py`:
+It could be that the YCM core library needs to be rebuilt. This can happen if:
+
+* Your python version has changed
+* You recently upgraded your OS
+* etc.
+
+This frequently happens on macOS after a `brew upgrade` for example.
+
+So, first, try re-running `install.py` using your normal arguments (see README).
+
+### If you used the "Full" installation guide
+
+We don't recommend using the "full" installation guide. `install.py` is almost
+always a better option as it is quicker, safer, and better supported.
+
+If you previously used the "full" installation guide, then we recommend switching
+to `install.py` for almost all use-cases. 
+
+If you needed to build libclang from source, then, we still recommend using `install.py`:
 
 ```
 $ EXTRA_CMAKE_ARGS='-DPATH_TO_LLVM_ROOT=/path/to/your/llvm' ./install.py
 --system-libclang ...
 ```
 
-If you need to get through a corporate proxy, that's possible too: [here's an example](https://gist.github.com/puremourning/6aeb88b5a100bb6eb5dd11dbaf82dcbb)
+If you need to get through a corporate proxy, that's possible too: [here's an example](https://gist.github.com/puremourning/6aeb88b5a100bb6eb5dd11dbaf82dcbb).
 
 ## Check that ycmd can start manually
 
-The best way to validate installation is to do this:
+The best way to validate installation is to try and start `ycmd` manually using the process that YouCompleteMe will use.
+
+Do this:
 
 ```
 $ cd /path/to/YouCompleteMe/third_party/ycmd/
@@ -72,6 +90,8 @@ only see entries for the correct locations:
 ## Try with the minimal vimrc
 
 Instructions in [CONTRIBUTING.md](https://github.com/ycm-core/YouCompleteMe/blob/master/CONTRIBUTING.md)
+
+In short, test with `vim -Nu /path/to/YCM/vimrc_ycm_minimal`.
 
 ### Try with one of the minimal test projects
 
