@@ -5,7 +5,7 @@ If you aren't running at least Vim 7.4.1578, you'll need to build Vim from sourc
 * [[Full Installation Guide]] (NOTE: Not usually required. Prefer to use `install.py`)
 * [[Full installation on CentOS]]
 * [[Windows Installation Guide for Unix‐like Environments]]
-* [[Building Vim From source]] (Lagacy)
+* [[Building Vim From source]] (Legacy instructions)
 
 # Troubleshooting
 
