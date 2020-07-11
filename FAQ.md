@@ -65,6 +65,30 @@ If you don't want this window to ever show up, add `set completeopt-=preview` to
 your `vimrc`. Also make sure that the `g:ycm_add_preview_to_completeopt` option
 is set to `0`.
 
+### I'm using clangd, how can I specify a per-project compilation database path.
+
+Using an extra conf file and passing the [`compilationDatabasePath`](https://clangd.llvm.org/extensions.html#compilation-commands) option to clangd.
+
+For example, if your compilation database (`compile_commands.json`) is in a dir
+like `build` under your project root, you could put something like this in a
+`.ycm_extra_conf.py` file in your project root:
+
+```python
+DIR_OF_THIS_SCRIPT = p.abspath( p.dirname( __file__ ) )
+
+def Settings( **kwargs ):
+  if language == 'cfamily':
+    cmake_commands = os.path.join( DIR_OF_THIS_SCRIPT,
+                                   'build',
+                                   'compile_commands.json' )
+    if os.path.exists( cmake_commands ):
+      return {
+        'ls': {
+          'compilationDatabasePath': os.path.dirname( cmake_commands )
+        }
+      }
+  return None
+```
 ### It appears that YCM is not working
 
 In Vim, run `:messages` and carefully read the output. YCM will echo messages to
