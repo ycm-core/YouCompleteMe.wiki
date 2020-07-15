@@ -21,4 +21,5 @@ These features are legacy and only maintained so as not to break existing users.
 
 * [[JavaScript Semantic Completion through Tern]]
 * [[C family Semantic Completion through libclang]]
+* [[Python 2]]
 
