@@ -431,6 +431,16 @@ autocmd CmdwinEnter * inoremap <expr><buffer> <TAB>
       \ pumvisible() ? "\<C-n>" : "\<TAB>"
 ```
 
+### Go completion: read-only files and directories in `third_party/ycmd/third_party/go/pkg`
+
+When YCM is installed with `--go-completion` flag, it invokes `go get golang.org/x/tools/gopls@v0.4.2`. By default, `go get` unsets the write bit from every tree elements in `$GOPATH/pkg`. See the details in [issue 3721][issue-3721] and [ycmd PR 1456][ycmd-pr-1456].
+
+To avoid it, if you use go version `>=1.14`, set the `GOFLAGS="$GOFLAGS -modcacherw"`. Here's a snippet for vim-plug:
+
+```vim
+Plug 'ycm-core/YouCompleteMe', { 'do': 'git submodule update --init --recursive && GOFLAGS=-modcacherw ./install.py --go-completer' }
+```
+
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
 [exuberant-ctags]: http://ctags.sourceforge.net/
@@ -442,3 +452,5 @@ autocmd CmdwinEnter * inoremap <expr><buffer> <TAB>
 [vim_win-python2.7.11-bug]: https://github.com/vim/vim/issues/717
 [vim_win-python2.7.11-bug_workaround]: https://github.com/vim/vim-win32-installer/blob/a27bbdba9bb87fa0e44c8a00d33d46be936822dd/appveyor.bat#L86-L88
 [jedi]: https://github.com/davidhalter/jedi
+[issue-3721]: https://github.com/ycm-core/YouCompleteMe/issues/3721
+[ycmd-pr-1456]: https://github.com/ycm-core/ycmd/pull/1456
