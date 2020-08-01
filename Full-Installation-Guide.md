@@ -176,9 +176,12 @@ process.
       On Windows, be sure that [the build utility `msbuild` is in your
       PATH][add-msbuild-to-path].
 
-    - Go support: install [Go][go-install] and add it to your path. Run the following:
+    - Go support: install [Go][go-install] and add it to your path. Go to the root directory of your YCM installation and run the following command:
 
-          GO111MODULE=on GOPATH=YouCompleteMe/third_party/ycmd/third_party/go GOBIN=YouCompleteMe/third_party/ycmd/third_party/go/bin go get YouCompleteMe/third_party/ycmd/third_party/go
+          GO111MODULE=on \
+          GOPATH=$PWD/third_party/ycmd/third_party/go \
+          GOBIN=$PWD/third_party/ycmd/third_party/go/bin \
+          go get golang.org/x/tools/gopls@v0.4.3
 
     - JavaScript and TypeScript support: install [Node.js and npm][npm-install],
       navigate to `YouCompleteMe/third_party/ycmd` and run
