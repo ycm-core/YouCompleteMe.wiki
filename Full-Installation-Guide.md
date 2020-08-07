@@ -6,7 +6,7 @@ not just copy the shell commands. Replace `~` by `%USERPROFILE%` in them and use
 the right Vim home directory. It should be `vimfiles` by default instead of
 `.vim`.
 
-See the _FAQ_ if you have any issues.
+See the _[[FAQ]]_ if you have any issues.
 
 **Remember:** YCM is a plugin with a compiled component. If you **update** YCM
 using Vundle and the `ycm_core` library APIs have changed (happens
