@@ -89,6 +89,26 @@ def Settings( **kwargs ):
       }
   return None
 ```
+
+### I'm using clangd and it is inserting headers that I don't want
+
+clangd/YCM will insert `#include` directives for you if it can. This is very
+cool.
+
+However, clangd uses the "Include what you use" style of header insertion by
+default. This style of explicit inclusion of everything (even when something
+is provided by a transitive include) is not always to everyone's liking.
+
+If you don't like this behaviour, you can control it by setting the
+`--header-insertion` option in `g:ycm_clangd_args`. For example, to disable
+it entirely set something like this:
+
+```viml
+let g:ycm_clangd_args = [ '--header-insertion=never' ]
+```
+
+Adapt this to add it if you already set `g:ycmd_clangd_args`.
+
 ### It appears that YCM is not working
 
 In Vim, run `:messages` and carefully read the output. YCM will echo messages to
