@@ -65,7 +65,7 @@ If you don't want this window to ever show up, add `set completeopt-=preview` to
 your `vimrc`. Also make sure that the `g:ycm_add_preview_to_completeopt` option
 is set to `0`.
 
-### I'm using clangd, how can I specify a per-project compilation database path.
+### I'm using clangd, how can I specify a per-project compilation database path?
 
 Using an extra conf file and passing the [`compilationDatabasePath`](https://clangd.llvm.org/extensions.html#compilation-commands) option to clangd.
 
@@ -78,9 +78,7 @@ DIR_OF_THIS_SCRIPT = p.abspath( p.dirname( __file__ ) )
 
 def Settings( **kwargs ):
   if language == 'cfamily':
-    cmake_commands = os.path.join( DIR_OF_THIS_SCRIPT,
-                                   'build',
-                                   'compile_commands.json' )
+    cmake_commands = os.path.join( DIR_OF_THIS_SCRIPT, 'build' )
     if os.path.exists( cmake_commands ):
       return {
         'ls': {
@@ -89,6 +87,10 @@ def Settings( **kwargs ):
       }
   return None
 ```
+
+### I'm using ccls, how can I specify a per-project compilation database path?
+
+See "[I'm using clangd, how can I specify a per-project compilation database path?](#im-using-clangd-how-can-i-specify-a-per-project-compilation-database-path)" and replace `compilationDatabasePath` with `compilationDatabaseDirectory` in the python snippet.
 
 ### I'm using clangd and it is inserting headers that I don't want
 
