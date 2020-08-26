@@ -111,6 +111,12 @@ let g:ycm_clangd_args = [ '--header-insertion=never' ]
 
 Adapt this to add it if you already set `g:ycmd_clangd_args`.
 
+### After updating, I get 'invalid syntax' errors
+
+Your Vim needs to be compiled with Python 3.6 or later.
+
+https://github.com/ycm-core/YouCompleteMe#warning-support-for-python-35-has-ended
+
 ### It appears that YCM is not working
 
 In Vim, run `:messages` and carefully read the output. YCM will echo messages to
