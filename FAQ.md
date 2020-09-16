@@ -158,6 +158,8 @@ https://github.com/ycm-core/YouCompleteMe#warning-support-for-python-35-has-ende
 
 ### It appears that YCM is not working
 
+First, check this [troubleshooting guide](Troubleshooting-steps-for-ycmd-server-SHUT-DOWN).
+
 In Vim, run `:messages` and carefully read the output. YCM will echo messages to
 the message log if it encounters problems. It's likely you misconfigured
 something and YCM is complaining about it.
