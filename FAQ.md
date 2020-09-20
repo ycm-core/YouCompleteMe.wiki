@@ -1,12 +1,13 @@
 <!--ts-->
 * [I'm only getting [ID] suggestions... Where is printf ?](#im-only-getting-id-suggestions-where-is-printf-)
 * [How do I configure YCM to always use semantic completion?](#how-do-i-configure-ycm-to-always-use-semantic-completion)
-* [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
 * [I get a weird window at the top of my file when I use the semantic engine](#i-get-a-weird-window-at-the-top-of-my-file-when-i-use-the-semantic-engine)
 * [I'm using clangd, how can I specify a per-project compilation database path?](#im-using-clangd-how-can-i-specify-a-per-project-compilation-database-path)
 * [I'm using ccls, how can I specify a per-project compilation database path?](#im-using-ccls-how-can-i-specify-a-per-project-compilation-database-path)
 * [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
 * [After updating, I get 'invalid syntax' errors](#after-updating-i-get-invalid-syntax-errors)
+* [I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269 '](#im-getting-youcompleteme-unavailable-requires-vim-812269)
+* [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
 * [It appears that YCM is not working](#it-appears-that-ycm-is-not-working)
 * [YCM auto-inserts completion strings I don't want!](#ycm-auto-inserts-completion-strings-i-dont-want)
 * [I get a E227: mapping already exists for &lt;blah&gt; error when I start Vim](#i-get-a-e227-mapping-already-exists-for-blah-error-when-i-start-vim)
@@ -33,7 +34,8 @@
 * [Automatic import insertion after selecting a completion breaks undo](#automatic-import-insertion-after-selecting-a-completion-breaks-undo)
 * [TAB is already mapped to trigger completion in the command-line window](#tab-is-already-mapped-to-trigger-completion-in-the-command-line-window)
 * [Go completion: read-only files and directories in third_party/ycmd/third_party/go/pkg](#go-completion-read-only-files-and-directories-in-third_partyycmdthird_partygopkg)
-<!-- Added by: ben, at: Wed 16 Sep 2020 18:23:35 BST -->
+
+<!-- Added by: ben, at: Sun 20 Sep 2020 18:59:38 BST -->
 
 <!--te-->
 
@@ -77,23 +79,20 @@ let g:ycm_semantic_triggers =  {
 However, this is discouraged.
 
 
-### I get a linker warning regarding `libpython` on macOS when compiling YCM
-
-If the warning is `ld: warning: path '/usr/lib/libpython2.7.dylib' following -L
-not a directory`, then feel free to ignore it; it's caused by a limitation of
-CMake and is not an issue. Everything should still work fine.
-
 ### I get a weird window at the top of my file when I use the semantic engine
 
-TL;DR: set completeopt+=popup (see :help completeopt)
+TL;DR: set completeopt+=popup (see :help completeopt), or `let
+g:ycm_add_preview_to_completeopt="popup"`. This will give you the same
+information in a popup near to the completion menu and will overall impprove
+performance as the information will be obtained on demand.
 
-This is Vim's `preview` window. Vim uses it to show you extra information about
-something if such information is available. YCM provides Vim with such extra
-information. For instance, when you select a function in the completion list,
-the `preview` window will hold that function's prototype and the prototypes of
-any overloads of the function. It will stay there after you select the
-completion so that you can use the information about the parameters and their
-types to write the function call.
+What you're seeing is Vim's `preview` window. Vim uses it to show you extra
+information about something if such information is available. YCM provides Vim
+with such extra information. For instance, when you select a function in the
+completion list, the `preview` window will hold that function's prototype and
+the prototypes of any overloads of the function. It will stay there after you
+select the completion so that you can use the information about the parameters
+and their types to write the function call.
 
 If you would like this window to auto-close after you select a completion
 string, set the `g:ycm_autoclose_preview_window_after_completion` option to `1`
@@ -155,6 +154,17 @@ Adapt this to add it if you already set `g:ycmd_clangd_args`.
 Your Vim needs to be compiled with Python 3.6 or later.
 
 https://github.com/ycm-core/YouCompleteMe#warning-support-for-python-35-has-ended
+
+### I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269+'
+
+That's the minimum supported Vim version now.
+Please see: https://github.com/ycm-core/YouCompleteMe/issues/3764#issuecomment-695815839
+
+### I get a linker warning regarding `libpython` on macOS when compiling YCM
+
+If the warning is `ld: warning: path '/usr/lib/libpython2.7.dylib' following -L
+not a directory`, then feel free to ignore it; it's caused by a limitation of
+CMake and is not an issue. Everything should still work fine.
 
 ### It appears that YCM is not working
 
