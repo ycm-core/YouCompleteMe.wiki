@@ -1,3 +1,15 @@
+# Stop - these instructions are probably not for you!
+
+It's _highly_ unlikely that you need to follow these steps. They are many and complex, and there is a simpler way that works on pretty much any setup: use `./install.py`.
+
+Many, many, installation problems are caused by people unnecessarily using these complex instructions and having problems.
+
+As a result, we **no longer support** manual installations officially. Using the `install.py` script is the only supported way to use YCM.
+
+If you need to specify additional arguments, such as python library paths or LLVM paths to make, use `EXTRA_CMAKE_ARGS='args here' ./install.py ....`. 
+
+# If you're absolutely sure...
+
 These are the steps necessary to get YCM working on a Unix OS and on Windows.
 
 **Note to Windows users:** we assume that you are running the `cmd.exe` command
