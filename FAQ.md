@@ -7,7 +7,7 @@
 * [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
 * [After updating, I get 'invalid syntax' errors](#after-updating-i-get-invalid-syntax-errors)
 * [I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269 '](#im-getting-youcompleteme-unavailable-requires-vim-812269)
-* [After updating, Python completion no longer works][#after-updating-python-completion-no-longer-works]
+* [After updating, Python completion no longer works](#after-updating-python-completion-no-longer-works)
 * [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
 * [It appears that YCM is not working](#it-appears-that-ycm-is-not-working)
 * [YCM auto-inserts completion strings I don't want!](#ycm-auto-inserts-completion-strings-i-dont-want)
