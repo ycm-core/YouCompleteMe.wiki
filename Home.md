@@ -1,12 +1,3 @@
-# Installation 
-
-If you aren't running at least Vim 7.4.1578, you'll need to build Vim from source. We recommend Vim 8.2 or later.
-
-* [[Full Installation Guide]] (NOTE: Not usually required. Prefer to use `install.py`)
-* [[Full installation on CentOS]]
-* [[Windows Installation Guide for Unix‐like Environments]]
-* [[Building Vim From source]] (Legacy instructions)
-
 # Troubleshooting
 
 If you're having problems, check the README first, then these resources:
@@ -14,6 +5,18 @@ If you're having problems, check the README first, then these resources:
 * [[FAQ]]
 * [[Troubleshooting steps for ycmd server SHUT DOWN]] (Check here first if YCM isn't working)
 
+
+# Installation 
+
+NOTE: Almost all installation problems are caused by not using `install.py`. Please use it.
+
+* [[Full Installation Guide]] (NOTE: No longer supported. Prefer to use `install.py`)
+* [[Full installation on CentOS]]
+* [[Windows Installation Guide for Unix‐like Environments]]
+
+If you aren't running the Vim version mentioned in the [Requirements](https://github.com/ycm-core/YouCompleteMe#requirements) section, you'll need to build Vim from source. We recommend Vim 8.2 or later.
+
+* [[Building Vim From source]] (Legacy instructions; building vim is trival and has its own instructions)
 
 # Deprecated features
 
