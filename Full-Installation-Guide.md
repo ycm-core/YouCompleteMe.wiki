@@ -15,7 +15,7 @@ process.
 
 **Please follow the instructions carefully. Read EVERY WORD.**
 
-1.  **Ensure that your version of Vim is _at least_ 7.4.1578 _and_ that it has
+1.  **Ensure that your version of Vim is _at least_ the minimum version in the README _and_ that it has
     support for Python 3 scripting**.
 
     Inside Vim, type `:version`. Look at the first two to three lines of output;
