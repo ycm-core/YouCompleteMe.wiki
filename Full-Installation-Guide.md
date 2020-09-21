@@ -1,6 +1,6 @@
 # Stop - these instructions are probably not for you!
 
-It's _highly_ unlikely that you need to follow these steps. They are many and complex, and there is a simpler way that works on pretty much any setup: use `./install.py`.
+It's _highly_ unlikely that you need to follow these steps if you're using a supported OS (Linux, MacOS, Windows). They instructions are many and complex, and there is a simpler way that works on pretty much any setup: use `./install.py`.
 
 Many, many, installation problems are caused by people unnecessarily using these complex instructions and having problems.
 
