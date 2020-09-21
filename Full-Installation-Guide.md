@@ -4,7 +4,7 @@ It's _highly_ unlikely that you need to follow these steps if you're using a sup
 
 Many, many, installation problems are caused by people unnecessarily using these complex instructions and having problems.
 
-As a result, we **no longer support** manual installations officially. Using the `install.py` script is the only supported way to use YCM.
+As a result, we **no longer support** manual installations officially. Using the `install.py` script is the only supported way to use YCM. However, we will continue to provide best-efforts support ad hoc via Gitter.
 
 If you need to specify additional arguments, such as python library paths or LLVM paths to make, use `EXTRA_CMAKE_ARGS='args here' ./install.py ....`. 
 
