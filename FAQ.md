@@ -7,6 +7,7 @@
 * [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
 * [After updating, I get 'invalid syntax' errors](#after-updating-i-get-invalid-syntax-errors)
 * [I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269 '](#im-getting-youcompleteme-unavailable-requires-vim-812269)
+* [After updating, Python completion no longer works][#after-updating-python-completion-no-longer-works]
 * [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
 * [It appears that YCM is not working](#it-appears-that-ycm-is-not-working)
 * [YCM auto-inserts completion strings I don't want!](#ycm-auto-inserts-completion-strings-i-dont-want)
@@ -159,6 +160,11 @@ https://github.com/ycm-core/YouCompleteMe#warning-support-for-python-35-has-ende
 
 That's the minimum supported Vim version now.
 Please see: https://github.com/ycm-core/YouCompleteMe/issues/3764#issuecomment-695815839
+
+### After updating, Python completion no longer works
+
+Sorry about that, it happens when switching python versions, we think.
+Solution here: https://github.com/ycm-core/YouCompleteMe/issues/3765#issuecomment-695970983
 
 ### I get a linker warning regarding `libpython` on macOS when compiling YCM
 
