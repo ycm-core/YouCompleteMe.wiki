@@ -6,9 +6,8 @@ Here's what you should do:
 ### a. For a **Debian-like** Linux distribution like Ubuntu, type
 
 ```sh
-sudo apt install libncurses5-dev libgnome2-dev libgnomeui-dev \
-libgtk2.0-dev libatk1.0-dev libbonoboui2-dev \
-libcairo2-dev libx11-dev libxpm-dev libxt-dev python-dev \
+sudo apt install libncurses5-dev libgtk2.0-dev libatk1.0-dev \
+libcairo2-dev libx11-dev libxpm-dev libxt-dev python2-dev \
 python3-dev ruby-dev lua5.2 liblua5.2-dev libperl-dev git
 ```
 
