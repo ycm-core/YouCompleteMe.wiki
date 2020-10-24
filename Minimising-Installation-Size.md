@@ -14,7 +14,7 @@ The following command is the best way to minimise the installation size:
 git clone --shallow-submodules --depth 1 --recursive https://github.com/ycm-core/YouCompleteMe
 ```
 
-Then follow the standard installation (`python3 install.py` for example). At time of writing (Oct 2020), this leads to (atom) about 120MB installation after building. With all completers enabled, it's around 1.3GB. Of course, the fewer completers you enable, the smaller the size.
+Then follow the standard installation (`python3 install.py` for example). At time of writing (Oct 2020), this leads to about 120MB installation after building. With all completers enabled, it's around 1.3GB. Of course, the fewer completers you enable, the smaller the size.
 
 Note that the installation size does grow over time, effectively with each update, however, you can keep the installation small by simply wiping out the entire installation (`rm -rf YouCompleteMe`) and re-cloning and re-building.
 
