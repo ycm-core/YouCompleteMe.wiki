@@ -1,3 +1,11 @@
+TL;DR
+
+* Use a recursive shallow clone
+* Only enable the completers you really need
+* Upgrade by deleting the installation and doing a new shallow clone
+
+---
+
 YCM installation size is sometimes a concern for users.
 
 The following command is the best way to minimise the installation size:
