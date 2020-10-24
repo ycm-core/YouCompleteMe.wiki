@@ -10,6 +10,7 @@ If you're having problems, check the README first, then these resources:
 
 NOTE: Almost all installation problems are caused by not using `install.py`. Please use it.
 
+* [[Minimising Installation Size]]
 * [[Full Installation Guide]] (NOTE: No longer supported. Prefer to use `install.py`)
 * [[Full installation on CentOS]]
 * [[Windows Installation Guide for Unix‐like Environments]]
