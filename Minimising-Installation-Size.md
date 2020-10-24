@@ -1,7 +1,7 @@
 TL;DR
 
 * Use a recursive shallow clone
-* Only enable the completers you really need
+* Only enable the completers you really need, or use `g:ycm_*_binary_path` options to use existing installations
 * Upgrade by deleting the installation and doing a new shallow clone
 
 ---
@@ -20,6 +20,7 @@ Note that the installation size does grow over time, effectively with each updat
 
 Note that the developers are aware that this is a concern for some users, and we are actively trying to reduce over time.
 
+If space is absolutely premium, and you already have the relevant completer server installed, use the `g:ycm_*_binary_path` options to tell YCM to use external installations of the completion engines.
 
 ---
 
