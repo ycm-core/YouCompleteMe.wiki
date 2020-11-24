@@ -20,7 +20,7 @@ _This principle heavily applies to the whole page.)_
 ### b. For **Fedora 20**, that would be the following:
 
 ```sh
-sudo yum install -y ruby ruby-devel lua lua-devel luajit \
+sudo yum install -y ncurses-devel ruby ruby-devel lua lua-devel luajit \
 luajit-devel ctags git python python-devel \
 python3 python3-devel tcl-devel \
 perl perl-devel perl-ExtUtils-ParseXS \
