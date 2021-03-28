@@ -2,6 +2,7 @@
 * [I'm only getting [ID] suggestions... Where is printf ?](#im-only-getting-id-suggestions-where-is-printf-)
 * [How do I configure YCM to always use semantic completion?](#how-do-i-configure-ycm-to-always-use-semantic-completion)
 * [I get a weird window at the top of my file when I use the semantic engine](#i-get-a-weird-window-at-the-top-of-my-file-when-i-use-the-semantic-engine)
+* [YCM shows errors on standard includes in cross-compiled C/C++ projects](#ycm-shows-errors-on-standard-includes-in-cross-compiled-cc-projects-clangd-completer)
 * [I'm using clangd, how can I specify a per-project compilation database path?](#im-using-clangd-how-can-i-specify-a-per-project-compilation-database-path)
 * [I'm using ccls, how can I specify a per-project compilation database path?](#im-using-ccls-how-can-i-specify-a-per-project-compilation-database-path)
 * [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
@@ -103,6 +104,14 @@ option can be set to close the `preview` window after leaving insert mode.
 If you don't want this window to ever show up, add `set completeopt-=preview` to
 your `vimrc`. Also make sure that the `g:ycm_add_preview_to_completeopt` option
 is set to `0`.
+
+### YCM shows errors on standard includes in cross-compiled C/C++ projects (clangd completer)
+
+This is because clangd doesn't know about your cross-compiler's includes. To solve this specify something like the following:
+
+    let g:ycm_clangd_args=['--query-driver=arm-none-eabi-g++']
+
+If the cross-compiler isn't in your `$PATH`, you'll need to use the full path to the compiler. If it's inconvenient to place this option in your `.vimrc`, you can also use `:h exrc`.
 
 ### I'm using clangd, how can I specify a per-project compilation database path?
 
@@ -525,6 +534,7 @@ To avoid it, if you use go version `>=1.14`, set the `GOFLAGS="$GOFLAGS -modcach
 ```vim
 Plug 'ycm-core/YouCompleteMe', { 'do': 'git submodule update --init --recursive && GOFLAGS=-modcacherw ./install.py --go-completer' }
 ```
+
 
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
