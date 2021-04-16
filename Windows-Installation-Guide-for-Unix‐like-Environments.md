@@ -1,6 +1,30 @@
 Windows is officially supported by YouCompleteMe (using MSVC). Please follow the instructions in the [README.md](https://github.com/Valloric/YouCompleteMe#windows-installation). This page is for installing YCM on Unix-like environments (Cygwin, MinGW, MSYS2) and is community maintained. Do **NOT** create an issue if these instructions are not working for you.
 
-# Instructions for 64-bit using MinGW64
+# Instructions for 64-bit using MSYS2
+1. Download the latest version of MSYS2 and add it to your PATH
+2. Install [Python 3.8 x86-64 for Windows](https://www.python.org/downloads/).
+3. Install [Vim 64-bit from these builds](https://github.com/vim/vim-win32-installer/releases)
+4. Install YouCompleteMe using Vundle
+5. Run the below commands in the msys2 terminal:
+```bash
+pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-cmake mingw-w64-x86_64-python git msys2-runtime-devel 
+export PATH=/mingw64/bin/:$PATH
+cp /usr/lib/librt.a /mingw64/lib
+
+cd /c/users/<USERNAME> # <USERNAME> is your windows username
+mkdir ycm-build
+cmake -G "Unix Makefiles" . /c/<PATH TO YouCompleteMe>/third_party/ycmd/cpp
+cmake --build . --target ycm_core --config Release
+
+python -m pip install watchdog
+```
+6. If you are using Vim on native Windows, add this to the top of you `vimrc`:
+```vim
+let &pythonthreedll="<PATH TO YOUR PYTHON INSTALLATION>\\python38.dll"                   "E.g.:C:\\Python\\python38.dll
+let g:ycm_server_python_interpreter="<PATH TO MSYS2 INSTALLATION>\\mingw64\\bin\\python" "E.g.: C:\\MSYS2\\mingw64\\bin\\python
+```
+
+# Instructions for 64-bit using MinGW64 (Warning: Deprecated)
 
 Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.
 **IMPORTANT:** If you use version 4.8.1 or greater it is very likely that error ``undefined reference to `InterlockedCompareExchange'`` will occur. In that case use earlier version of compiler or after step 6. replace file `cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
@@ -33,7 +57,7 @@ add_definitions(-DMS_WIN64)
 11. Run `mingw32-make ycm_core` (Don't worry about the `32` in that command)
 12. Copy `ycm_core.pyd` from `ycm\` to `%USERPROFILE%\vimfiles\bundle\YouCompleteMe\python`
 
-# Instructions for 64-bit using MinGW64 (clang)
+# Instructions for 64-bit using MinGW64 (clang)  (Warning: Deprecated)
 
 Here's a sequence of steps that worked on Windows 7 x64. These instructions build YCM **with** semantic support for C-family languages.
 
@@ -85,7 +109,7 @@ ks00143.o)' is incompatible with i386:x86-64 output... This is caused by forgett
     - comment out  `namespace boost { void tss_cleanup_implemented() {} };` in `ycm_client_supprt.cpp and ycm_core.cpp`
 * if you compiled LLVM on windows with mingw following the instructions at http://stackoverflow.com/questions/9427356/how-to-compile-clang-on-windows note that PATH_TO_LLVM_ROOT will actually need to point to the location of the clang folder under tools, not the top level LLVM folder
 
-# Instructions for Cygwin64 (w/o clang)
+# Instructions for Cygwin64 (w/o clang)  (Warning: Deprecated)
 
 References:
 
@@ -130,7 +154,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 Enjoy!
 
-# Instructions for Cygwin64 (w/ clang)
+# Instructions for Cygwin64 (w/ clang)  (Warning: Deprecated)
 ___Disclaimer: This is what worked for me___
 
 Recent versions of cygclang.dll (>3.5) have made some runtime changes that result in python suffering a STATUS_ACCESS_VIOLATION when loading ycm_core.dll (in both 32-bit cygwin and 64-bit cygwin) when using the cygwin-provided development packages (as mentioned below). 
