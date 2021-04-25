@@ -36,6 +36,7 @@
 * [Automatic import insertion after selecting a completion breaks undo](#automatic-import-insertion-after-selecting-a-completion-breaks-undo)
 * [TAB is already mapped to trigger completion in the command-line window](#tab-is-already-mapped-to-trigger-completion-in-the-command-line-window)
 * [Go completion: read-only files and directories in third_party/ycmd/third_party/go/pkg](#go-completion-read-only-files-and-directories-in-third_partyycmdthird_partygopkg)
+* [YCM crashes when using musl](#ycm-crashes-when-using-musl)
 
 <!-- Added by: ben, at: Sun 20 Sep 2020 18:59:38 BST -->
 
@@ -535,6 +536,17 @@ To avoid it, if you use go version `>=1.14`, set the `GOFLAGS="$GOFLAGS -modcach
 Plug 'ycm-core/YouCompleteMe', { 'do': 'git submodule update --init --recursive && GOFLAGS=-modcacherw ./install.py --go-completer' }
 ```
 
+### YCM crashes when using musl
+
+YCM bundles `clangd` for glibc systems, which gives the following error on musl based systems:
+```
+libclang.so.11: mallinfo: symbol not found
+```
+To make YCM work on musl systems, do the following:
+1. Install clangd globally on your system. 
+2. `rm /path/to/YCM/third_party/ycmd/third_party/clang/lib/libclang*`
+3. Add `let g:ycm_clangd_binary_path='clangd'` to your `.vimrc` file.
+4. Recompile YCM *without* `--clang-completer`.
 
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
