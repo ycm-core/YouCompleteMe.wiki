@@ -11,7 +11,7 @@ YCM installation size is sometimes a concern for users.
 The following command is the best way to minimise the installation size:
 
 ```
-git clone --shallow-submodules --depth 1 --recursive https://github.com/ycm-core/YouCompleteMe
+git clone --shallow-submodules --remote-submodules --depth 1 --recursive https://github.com/ycm-core/YouCompleteMe
 ```
 
 Then follow the standard installation (`python3 install.py` for example). At time of writing (Oct 2020), this leads to about 120MB installation after building. With all completers enabled, it's around 1.3GB. Of course, the fewer completers you enable, the smaller the size.
