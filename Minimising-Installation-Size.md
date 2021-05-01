@@ -16,6 +16,8 @@ git clone --shallow-submodules --remote-submodules --depth 1 --recursive https:/
 
 Then follow the standard installation (`python3 install.py` for example). At time of writing (Oct 2020), this leads to about 120MB installation after building. With all completers enabled, it's around 1.3GB. Of course, the fewer completers you enable, the smaller the size.
 
+You can use external, system installed, engines to avoid YCM installing new copies. See the options like `--clangd-binary-path`, and other similar options in the README.
+
 Note that the installation size does grow over time, effectively with each update, however, you can keep the installation small by simply wiping out the entire installation (`rm -rf YouCompleteMe`) and re-cloning and re-building.
 
 Note that the developers are aware that this is a concern for some users, and we are actively trying to reduce over time.
