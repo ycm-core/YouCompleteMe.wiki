@@ -71,16 +71,18 @@ let g:ycm_semantic_triggers =  {
   \ }
 ```
 
-To request semantic completion for any word-character in any language:
+To request semantic completion for any word-character in a language, for example json:
 
 ```viml
 let g:ycm_semantic_triggers =  {
-  \   '*': [ 're!\w' ],
+  \   'json': [ 're!\w' ],
   \ }
 ```
 
-However, this is discouraged.
 
+However, this is strongly discouraged.
+
+See :help ycm_semantic_triggers.
 
 ### I get a weird window at the top of my file when I use the semantic engine
 
