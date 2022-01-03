@@ -37,6 +37,7 @@
 * [TAB is already mapped to trigger completion in the command-line window](#tab-is-already-mapped-to-trigger-completion-in-the-command-line-window)
 * [Go completion: read-only files and directories in third_party/ycmd/third_party/go/pkg](#go-completion-read-only-files-and-directories-in-third_partyycmdthird_partygopkg)
 * [YCM crashes when using musl](#ycm-crashes-when-using-musl)
+* [I get "Unknown compiler - C++17 filesystem library missing" on macOS](#i-get-unknown-compiler---c17-filesystem-library-missing-on-macos)
 
 <!-- Added by: ben, at: Sun 20 Sep 2020 18:59:38 BST -->
 
@@ -550,6 +551,37 @@ To make YCM work on musl systems, do the following:
 3. Add `let g:ycm_clangd_binary_path='clangd'` to your `.vimrc` file.
 4. Recompile YCM *without* `--clang-completer`.
 
+### I get "Unknown compiler - C++17 filesystem library missing" on macOS
+
+This is due to the old version of your macOS. If the system can't be updated for some reason, then [homebrew][homebrew] can be used to install the necessary up-to-date build tools:
+
+```sh
+brew install cmake python llvm
+```
+
+llvm is keg-only, which means it was not symlinked into the homebrew installation directory,
+because macOS already provides this software and installing another version in parallel can cause all kinds of trouble.
+
+To force llvm symlinks:
+
+```sh
+brew link -f llvm
+```
+
+Note that homebrew's llvm ships with its own libc++ but use the system's libc++ by default.
+
+To use the bundled libc++ we need to specify the corresponding flags to the linker:
+
+```sh
+export LDFLAGS="-L$(brew --prefix)/opt/llvm/lib -Wl,-rpath,$(brew --prefix)/opt/llvm/lib"
+```
+
+Then install using the homebrew llvm `clang` and `clang++`:
+
+```sh
+CC=$(brew --prefix)/bin/clang CXX=$(brew --prefix)/bin/clang++ ./install.py --clangd-completer --verbose
+```
+
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
 [exuberant-ctags]: http://ctags.sourceforge.net/
@@ -563,3 +595,4 @@ To make YCM work on musl systems, do the following:
 [jedi]: https://github.com/davidhalter/jedi
 [issue-3721]: https://github.com/ycm-core/YouCompleteMe/issues/3721
 [ycmd-pr-1456]: https://github.com/ycm-core/ycmd/pull/1456
+[homebrew]: https://brew.sh/
