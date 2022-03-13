@@ -1,51 +1,56 @@
 <!--ts-->
-* [I'm only getting [ID] suggestions... Where is printf ?](#im-only-getting-id-suggestions-where-is-printf-)
-* [How do I configure YCM to always use semantic completion?](#how-do-i-configure-ycm-to-always-use-semantic-completion)
-* [I get a weird window at the top of my file when I use the semantic engine](#i-get-a-weird-window-at-the-top-of-my-file-when-i-use-the-semantic-engine)
-* [YCM shows errors on standard includes in cross-compiled C/C++ projects](#ycm-shows-errors-on-standard-includes-in-cross-compiled-cc-projects-clangd-completer)
-* [I'm using clangd, how can I specify a per-project compilation database path?](#im-using-clangd-how-can-i-specify-a-per-project-compilation-database-path)
-* [I'm using ccls, how can I specify a per-project compilation database path?](#im-using-ccls-how-can-i-specify-a-per-project-compilation-database-path)
-* [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
-* [After updating, I get 'invalid syntax' errors](#after-updating-i-get-invalid-syntax-errors)
-* [I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269 '](#im-getting-youcompleteme-unavailable-requires-vim-812269)
-* [After updating, Python completion no longer works](#after-updating-python-completion-no-longer-works)
-* [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
-* [It appears that YCM is not working](#it-appears-that-ycm-is-not-working)
-* [YCM auto-inserts completion strings I don't want!](#ycm-auto-inserts-completion-strings-i-dont-want)
-* [I get a E227: mapping already exists for &lt;blah&gt; error when I start Vim](#i-get-a-e227-mapping-already-exists-for-blah-error-when-i-start-vim)
-* [I get 'GLIBC_2.XX' not found (required by libclang.so) when starting Vim](#i-get-glibc_2xx-not-found-required-by-libclangso-when-starting-vim)
-* [I get LONG_BIT definition appears wrong for platform when compiling](#i-get-long_bit-definition-appears-wrong-for-platform-when-compiling)
-* [I see undefined symbol: clang_getCompletionFixIt in the server logs.](#i-see-undefined-symbol-clang_getcompletionfixit-in-the-server-logs)
-* [I get Fatal Python error: PyThreadState_Get: no current thread on startup](#i-get-fatal-python-error-pythreadstate_get-no-current-thread-on-startup)
-* [install.py says python must be compiled with --enable-framework. Wat?](#installpy-says-python-must-be-compiled-with---enable-framework-wat)
-* [YCM does not read identifiers from my tags files](#ycm-does-not-read-identifiers-from-my-tags-files)
-* [CTRL-U in insert mode does not work while the completion menu is visible](#ctrl-u-in-insert-mode-does-not-work-while-the-completion-menu-is-visible)
-* [My CTRL-R mapping does not work while the completion menu is visible](#my-ctrl-r-mapping-does-not-work-while-the-completion-menu-is-visible)
-* [YCM conflicts with UltiSnips TAB key usage](#ycm-conflicts-with-ultisnips-tab-key-usage)
-* [Snippets added with :UltiSnipsAddFiletypes do not appear in the popup menu](#snippets-added-with-ultisnipsaddfiletypes-do-not-appear-in-the-popup-menu)
-* [Is there some sort of YCM mailing list? I have questions](#is-there-some-sort-of-ycm-mailing-list-i-have-questions)
-* [I get an internal compiler error when installing](#i-get-an-internal-compiler-error-when-installing)
-* [I get weird errors when I press Ctrl-C in Vim](#i-get-weird-errors-when-i-press-ctrl-c-in-vim)
-* [Completion doesn't work with the C   standard library headers](#completion-doesnt-work-with-the-c-standard-library-headers)
-* [When I start vim I get a runtime error saying R6034 An application has made an attempt to load the C runtime library incorrectly.](#when-i-start-vim-i-get-a-runtime-error-saying-r6034-an-application-has-made-an-attempt-to-load-the-c-runtime-library-incorrectly)
-* [On Windows I get E887: Sorry, this command is disabled, the Python's site module could not be loaded](#on-windows-i-get-e887-sorry-this-command-is-disabled-the-pythons-site-module-could-not-be-loaded)
-* [I can't complete Python packages in a virtual environment.](#i-cant-complete-python-packages-in-a-virtual-environment)
-* [I want to defer loading of YouCompleteMe until after Vim finishes booting](#i-want-to-defer-loading-of-youcompleteme-until-after-vim-finishes-booting)
-* [YCM does not shut down when I quit Vim](#ycm-does-not-shut-down-when-i-quit-vim)
-* [YCM does not work with my Anaconda Python setup](#ycm-does-not-work-with-my-anaconda-python-setup)
-* [Automatic import insertion after selecting a completion breaks undo](#automatic-import-insertion-after-selecting-a-completion-breaks-undo)
-* [TAB is already mapped to trigger completion in the command-line window](#tab-is-already-mapped-to-trigger-completion-in-the-command-line-window)
-* [Go completion: read-only files and directories in third_party/ycmd/third_party/go/pkg](#go-completion-read-only-files-and-directories-in-third_partyycmdthird_partygopkg)
-* [YCM crashes when using musl](#ycm-crashes-when-using-musl)
-* [I get "Unknown compiler - C++17 filesystem library missing" on macOS](#i-get-unknown-compiler---c17-filesystem-library-missing-on-macos)
+ * [I'm only getting [ID] suggestions... Where is printf ?](#im-only-getting-id-suggestions-where-is-printf-)
+ * [The completions are just words from my buffer, how do I get the right functions listed?](#the-completions-are-just-words-from-my-buffer-how-do-i-get-the-right-functions-listed)
+ * [How do I configure YCM to always use semantic completion?](#how-do-i-configure-ycm-to-always-use-semantic-completion)
+ * [I get a weird window at the top of my file when I use the semantic engine](#i-get-a-weird-window-at-the-top-of-my-file-when-i-use-the-semantic-engine)
+ * [YCM shows errors on standard includes in cross-compiled C/C   projects (clangd completer)](#ycm-shows-errors-on-standard-includes-in-cross-compiled-cc-projects-clangd-completer)
+ * [I'm using clangd, how can I specify a per-project compilation database path?](#im-using-clangd-how-can-i-specify-a-per-project-compilation-database-path)
+ * [I'm using ccls, how can I specify a per-project compilation database path?](#im-using-ccls-how-can-i-specify-a-per-project-compilation-database-path)
+ * [I'm using clangd and it is inserting headers that I don't want](#im-using-clangd-and-it-is-inserting-headers-that-i-dont-want)
+ * [After updating, Python completion no longer works](#after-updating-python-completion-no-longer-works)
+ * [I get a linker warning regarding libpython on macOS when compiling YCM](#i-get-a-linker-warning-regarding-libpython-on-macos-when-compiling-ycm)
+ * [It appears that YCM is not working](#it-appears-that-ycm-is-not-working)
+ * [YCM auto-inserts completion strings I don't want!](#ycm-auto-inserts-completion-strings-i-dont-want)
+ * [I get a E227: mapping already exists for &lt;blah&gt; error when I start Vim](#i-get-a-e227-mapping-already-exists-for-blah-error-when-i-start-vim)
+ * [I get 'GLIBC_2.XX' not found (required by libclang.so) when starting Vim](#i-get-glibc_2xx-not-found-required-by-libclangso-when-starting-vim)
+ * [I get LONG_BIT definition appears wrong for platform when compiling](#i-get-long_bit-definition-appears-wrong-for-platform-when-compiling)
+ * [I see undefined symbol: clang_getCompletionFixIt in the server logs.](#i-see-undefined-symbol-clang_getcompletionfixit-in-the-server-logs)
+ * [I get Fatal Python error: PyThreadState_Get: no current thread on startup](#i-get-fatal-python-error-pythreadstate_get-no-current-thread-on-startup)
+ * [install.py says python must be compiled with --enable-framework. Wat?](#installpy-says-python-must-be-compiled-with---enable-framework-wat)
+ * [YCM does not read identifiers from my tags files](#ycm-does-not-read-identifiers-from-my-tags-files)
+ * [CTRL-U in insert mode does not work while the completion menu is visible](#ctrl-u-in-insert-mode-does-not-work-while-the-completion-menu-is-visible)
+ * [My CTRL-R mapping does not work while the completion menu is visible](#my-ctrl-r-mapping-does-not-work-while-the-completion-menu-is-visible)
+ * [YCM conflicts with UltiSnips TAB key usage](#ycm-conflicts-with-ultisnips-tab-key-usage)
+ * [Snippets added with :UltiSnipsAddFiletypes do not appear in the popup menu](#snippets-added-with-ultisnipsaddfiletypes-do-not-appear-in-the-popup-menu)
+ * [I get an internal compiler error when installing](#i-get-an-internal-compiler-error-when-installing)
+ * [I get weird errors when I press Ctrl-C in Vim](#i-get-weird-errors-when-i-press-ctrl-c-in-vim)
+ * [Completion doesn't work with the C   standard library headers](#completion-doesnt-work-with-the-c-standard-library-headers)
+ * [When I start vim I get a runtime error saying R6034 An application has made an attempt to load the C runtime library incorrectly.](#when-i-start-vim-i-get-a-runtime-error-saying-r6034-an-application-has-made-an-attempt-to-load-the-c-runtime-library-incorrectly)
+ * [On Windows I get E887: Sorry, this command is disabled, the Python's site module could not be loaded](#on-windows-i-get-e887-sorry-this-command-is-disabled-the-pythons-site-module-could-not-be-loaded)
+ * [I can't complete Python packages in a virtual environment.](#i-cant-complete-python-packages-in-a-virtual-environment)
+ * [I want to defer loading of YouCompleteMe until after Vim finishes booting](#i-want-to-defer-loading-of-youcompleteme-until-after-vim-finishes-booting)
+ * [YCM does not shut down when I quit Vim](#ycm-does-not-shut-down-when-i-quit-vim)
+ * [YCM does not work with my Anaconda Python setup](#ycm-does-not-work-with-my-anaconda-python-setup)
+ * [TAB is already mapped to trigger completion in the command-line window](#tab-is-already-mapped-to-trigger-completion-in-the-command-line-window)
+ * [Go completion: read-only files and directories in third_party/ycmd/third_party/go/pkg](#go-completion-read-only-files-and-directories-in-third_partyycmdthird_partygopkg)
+ * [YCM crashes when using musl](#ycm-crashes-when-using-musl)
+ * [I get "Unknown compiler - C  17 filesystem library missing" on macOS](#i-get-unknown-compiler---c17-filesystem-library-missing-on-macos)
+ * [I'm using rust with YCM and this causes breaks incremental builds of my project!](#im-using-rust-with-ycm-and-this-causes-breaks-incremental-builds-of-my-project)
 
-<!-- Added by: ben, at: Sun 20 Sep 2020 18:59:38 BST -->
+<!-- Added by: ben, at: Sun 13 Mar 2022 19:13:01 GMT -->
 
 <!--te-->
 
 ### I'm only getting `[ID]` suggestions... Where is `printf` ?
 
+See the next question
+
+### The completions are just words from my buffer, how do I get the right functions listed?
+
 TL;DR: Hit `<Ctrl-Space>`. See https://github.com/ycm-core/YouCompleteMe#the-gycm_semantic_triggers-option
+
+You are getting "identifier" completions (i.e. just words scanned from files),
+but you want "semantic" completion based on your code.
 
 YCM only queries the semantic engine after a trigger. Usually this is a
 language-specific trigger like `abc.` in many languages. The trigger here
@@ -163,17 +168,6 @@ let g:ycm_clangd_args = [ '--header-insertion=never' ]
 
 Adapt this to add it if you already set `g:ycmd_clangd_args`.
 
-### After updating, I get 'invalid syntax' errors
-
-Your Vim needs to be compiled with Python 3.6 or later.
-
-https://github.com/ycm-core/YouCompleteMe#warning-support-for-python-35-has-ended
-
-### I'm getting 'YouCompleteMe unavailable: requires Vim 8.1.2269+'
-
-That's the minimum supported Vim version now.
-Please see: https://github.com/ycm-core/YouCompleteMe/issues/3764#issuecomment-695815839
-
 ### After updating, Python completion no longer works
 
 Sorry about that, it happens when switching python versions, we think.
@@ -201,10 +195,7 @@ using [the `:YcmToggleLogs` command](https://github.com/ycm-core/YouCompleteMe/b
 
 ### YCM auto-inserts completion strings I don't want!
 
-If this happens when Vim automatically wraps text then it's a Vim bug that has
-been fixed in version 8.0.0127. Update your Vim to this version or later.
-
-This could also be some mappings that interfere with YCM's internal ones. Make
+This could be some mappings that interfere with YCM's internal ones. Make
 sure you don't have something mapped to `<C-p>`, `<C-x>` or `<C-u>` (in insert
 mode).
 
@@ -368,12 +359,6 @@ manually triggering the `FileType` autocommand:
 :doautocmd FileType
 ```
 
-### Is there some sort of YCM mailing list? I have questions
-
-If you have questions about the plugin or need help, please use the
-[ycm-users][] mailing list, _don't_ create issues on the tracker. The tracker is
-for bug reports and feature requests.
-
 ### I get an internal compiler error when installing
 
 This can be a problem on virtual servers with limited memory. A possible
@@ -512,11 +497,6 @@ def Settings(**kwargs):
 See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for
 more details.
 
-### Automatic import insertion after selecting a completion breaks undo
-
-This is a Vim bug fixed in version 8.1.0256. Update your Vim to this version or
-later.
-
 ### `TAB` is already mapped to trigger completion in the command-line window
 
 Vim automatically maps the key set by the `wildchar` option, which is `TAB` by
@@ -581,6 +561,16 @@ Then install using the homebrew llvm `clang` and `clang++`:
 ```sh
 CC=$(brew --prefix)/bin/clang CXX=$(brew --prefix)/bin/clang++ ./install.py --clangd-completer --verbose
 ```
+
+### I'm using rust with YCM and this causes breaks incremental builds of my project!
+
+TL;DR - set `g:ycm_rust_toolchain_root` to point at your rust toolchain, and
+ensure that it includes a compatible version of `rust-analyzer`. 
+
+The reason for this is... reasons. We're not going to go into them because they
+are tedious and annopying.
+
+See https://github.com/ycm-core/YouCompleteMe/issues/4012 for some more info.
 
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
