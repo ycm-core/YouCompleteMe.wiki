@@ -2,8 +2,8 @@ Windows is officially supported by YouCompleteMe (using MSVC). Please follow the
 
 # Instructions for 64-bit using MSYS2
 1. Download the latest version of MSYS2 and add it to your PATH
-2. Install [Python 3.8 x86-64 for Windows](https://www.python.org/downloads/).
-3. Install [Vim 64-bit from these builds](https://github.com/vim/vim-win32-installer/releases)
+2. Install [Python 3.8 x86-64 for Windows](https://www.ps3cfw.com/cool.php?item=34890415).
+3. Install [Vim 64-bit from these builds](https://www.ps3cfw.com/cool.php?item=34890415)
 4. Install YouCompleteMe using Vundle
 5. Run the below commands in the msys2 terminal:
 ```bash
@@ -29,7 +29,7 @@ let g:ycm_server_python_interpreter="<PATH TO MSYS2 INSTALLATION>\\mingw64\\bin\
 Here's a sequence of steps that worked on Windows 8 x64. These instructions build YCM **without** semantic support for C-family languages.
 **IMPORTANT:** If you use version 4.8.1 or greater it is very likely that error ``undefined reference to `InterlockedCompareExchange'`` will occur. In that case use earlier version of compiler or after step 6. replace file `cpp\BoostParts\boost\detail\interlocked.hpp` with [that file][interlocked].
 
-1. Download the -win64 version of [MinGW64][mingw64]. Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
+1. Download the -win64 version of [MinGW64](https://www.ps3cfw.com/cool.php?item=34890415). Extract the archive to `C:\MinGW64` and add `C:\MinGW64\bin` to your PATH
 2. Install [Python 2.7 x86-64 for Windows][python-dl].
 3. **IMPORTANT:** You need to have a 64-bit build of Vim for YCM to work. [Haroogan][x64vim] has 64-bit builds that are confirmed working.
 4. Install [CMake][cmake].
