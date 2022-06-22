@@ -568,7 +568,7 @@ TL;DR - set `g:ycm_rust_toolchain_root` to point at your rust toolchain, and
 ensure that it includes a compatible version of `rust-analyzer`. 
 
 The reason for this is... reasons. We're not going to go into them because they
-are tedious and annopying.
+are tedious and annoying.
 
 See https://github.com/ycm-core/YouCompleteMe/issues/4012 for some more info.
 
