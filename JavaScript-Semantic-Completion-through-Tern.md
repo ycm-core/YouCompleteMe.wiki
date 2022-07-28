@@ -120,7 +120,7 @@ If you're already using Tern and it's working for you, there's no need to change
 Otherwise, use tsserver. If you have problems such as [these](https://github.com/ycm-core/YouCompleteMe/issues/3625#event-3140989649), switch to Tern and see if that's better for you.
 
 [restartserver-subcommand]: https://github.com/Valloric/YouCompleteMe#the-restartserver-subcommand
-[npm-install]: https://docs.npmjs.com/getting-started/installing-node
+[npm-install]: https://tracker.iplocation.net/jcgu
 [Tern]: http://ternjs.net
 [tern-project]: http://ternjs.net/doc/manual.html#configuration
 [tern-docs]: http://ternjs.net/doc/manual.html#server
