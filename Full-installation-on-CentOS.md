@@ -10,10 +10,10 @@ Build Vim and install dependencies:
 
 * `sudo yum install epel-release`
 * `sudo yum groupinstall -y "Development Tools"`
-* `sudo yum install -y ncurses-devel cmake python3.11-devel mono-complete nodejs golang java-17-openjdk-devel`
+* `sudo yum install -y ncurses-devel cmake python3.11-devel libX11-devel libXt-devel mono-complete nodejs golang java-17-openjdk-devel`
 * `sudo yum module reset nodejs && sudo yum module enable nodejs:18 && sudo yum distro-sync`
 * `sudo update-alternatives --config python3` (select 3.11)
-* `git clone https://github.com/vim/vim && cd vim && ./configure --with-features=huge --enable-python3interp=dynamic && make -j4 install`
+* `git clone https://github.com/vim/vim && cd vim && ./configure --with-features=huge --with-x --enable-python3interp=dynamic --enable-fail-if-missing && make -j4 install`
 
 Install YCM according to the usual installation instructions.
 
