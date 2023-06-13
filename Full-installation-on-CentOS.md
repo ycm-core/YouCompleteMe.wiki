@@ -15,7 +15,7 @@ Build Vim and install dependencies:
 * `sudo update-alternatives --config python3` (select 3.11)
 * `git clone https://github.com/vim/vim && cd vim && ./configure --with-features=huge --enable-python3interp=dynamic && make -j4 install`
 
-Install vim according to the usual installation instructions.
+Install YCM according to the usual installation instructions.
 
 ## CentOS 7 Installation
 
