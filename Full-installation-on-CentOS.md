@@ -4,6 +4,19 @@ This page gives some *unofficial* indication of how to get a full YCM installati
 
 # Instructions
 
+## Oracle Linux 8 installation
+
+Build Vim and install dependencies:
+
+* `sudo yum install epel-release`
+* `sudo yum groupinstall -y "Development Tools"`
+* `sudo yum install -y ncurses-devel cmake python3.11-devel mono-complete nodejs golang java-17-openjdk-devel`
+* `sudo yum module reset nodejs && sudo yum module enable nodejs:18 && sudo yum distro-sync`
+* `sudo update-alternatives --config python3` (select 3.11)
+* `git clone https://github.com/vim/vim && cd vim && ./configure --with-features=huge --enable-python3interp=dynamic && make -j4 install`
+
+Install vim according to the usual installation instructions.
+
 ## CentOS 7 Installation
 
 These instructions come in the form of [a gist](https://gist.github.com/puremourning/a41b4c6ac732091f63736e3ccb6d8d67) containing scripts that were used to provision a vagrant VM on CentOS 7.
