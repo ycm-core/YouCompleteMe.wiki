@@ -52,13 +52,13 @@ TL;DR: Hit `<Ctrl-Space>`. See https://github.com/ycm-core/YouCompleteMe#the-gyc
 You are getting "identifier" completions (i.e. just words scanned from files),
 but you want "semantic" completion based on your code.
 
-YCM only queries the semantic engine after a trigger. Usually this is a
+YCM only queries the semantic engine after a trigger. Usually, this is a
 language-specific trigger like `abc.` in many languages. The trigger here
 is `.`. This works well for most things, and the `[ID]` (identifier - basically
 words) suggestions fill the gap.
 
 For some languages, like C, there are very many semantic options at the "top"
-level scope, such as `printf` etc. for these, you can type `<Ctrl-Space>` in
+level scope, such as `printf` etc. For these, you can type `<Ctrl-Space>` in
 insert mode to force YCM to request semantic completion from the semantic 
 engine.
 
@@ -66,7 +66,7 @@ To customise the triggers, see https://github.com/ycm-core/YouCompleteMe#the-gyc
 
 ### How do I configure YCM to always use semantic completion?
 
-Here's an example which tells YCM to trigger semantic completion after
+Here's an example that tells YCM to trigger semantic completion after
 typing 3 "word" characters or an `_` character.
 
 This works well for C and similar languages:
@@ -77,7 +77,7 @@ let g:ycm_semantic_triggers =  {
   \ }
 ```
 
-To request semantic completion for any word-character in a language, for example json:
+To request semantic completion for any word-character in a language, for example, JSON:
 
 ```viml
 let g:ycm_semantic_triggers =  {
@@ -94,7 +94,7 @@ See :help ycm_semantic_triggers.
 
 TL;DR: set completeopt+=popup (see :help completeopt), or `let
 g:ycm_add_preview_to_completeopt="popup"`. This will give you the same
-information in a popup near to the completion menu and will overall impprove
+information in a popup near the completion menu and will overall improve
 performance as the information will be obtained on demand.
 
 What you're seeing is Vim's `preview` window. Vim uses it to show you extra
@@ -170,7 +170,7 @@ Adapt this to add it if you already set `g:ycmd_clangd_args`.
 
 ### After updating, Python completion no longer works
 
-Sorry about that, it happens when switching python versions, we think.
+Sorry about that, it happens when switching Python versions, we think.
 Solution here: https://github.com/ycm-core/YouCompleteMe/issues/3765#issuecomment-695970983
 
 ### I get a linker warning regarding `libpython` on macOS when compiling YCM
@@ -251,7 +251,7 @@ instead of `so` on macOS):
 -DPYTHON_INCLUDE_DIR=/usr/include/python2.7 -DPYTHON_LIBRARY=/usr/lib/libpython2.7.so
 ```
 
-This will force the paths to the Python include directory and the Python library
+This will force the paths to the Python `include` directory and the Python library
 to use. You may need to set these flags to something else, but you need to make
 sure you use the same version of Python that your Vim binary is built against,
 which is highly likely to be the system's default Python.
@@ -267,8 +267,8 @@ guide](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#full-inst
 ### I get `Fatal Python error: PyThreadState_Get: no current thread` on startup
 
 This is caused by linking a static version of `libpython` into ycmd's
-`ycm_core.so`.  This leads to multiple copies of the python interpreter loaded
-when `python` loads `ycmd_core.so` and this messes up python's global state.
+`ycm_core.so`.  This leads to multiple copies of the Python interpreter loaded
+when `python` loads `ycmd_core.so` and this messes up Python's global state.
 The details aren't important.
 
 The solution is that the version of Python linked and run against must be built
@@ -276,8 +276,8 @@ with either `--enable-shared` or `--enable-framework` (on OS X).
 This is achieved as follows (**NOTE:** for macOS, replace `--enable-shared`
 with `--enable-framework`):
 
-- When building python from source: `./configure --enable-shared {options}`
-- When building python from pyenv:
+- When building Python from source: `./configure --enable-shared {options}`
+- When building Python from pyenv:
   `PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install {version}`
 
 
@@ -300,13 +300,13 @@ Ctags needs to be called with the `--fields=+l` (that's a lowercase `L`, not a
 one) option because YCM needs the `language:<lang>` field in the tags output.
 
 **NOTE:** [Exuberant Ctags][exuberant-ctags] by default sets language tag for
-`*.h` files as `C++`. If you have C (not C++) project, consider giving parameter
+`*.h` files as `C++`. If you have a C (not C++) project, consider giving parameter
 `--langmap=c:.c.h` to ctags to see tags from `*.h` files.
 
 **NOTE:** macOS comes with "plain" ctags installed by default. `brew install
 ctags` will get you the Exuberant Ctags version.
 
-Also make sure that your Vim `tags` option is set correctly. See `:h 'tags'` for
+Also, make sure that your Vim `tags` option is set correctly. See `:h 'tags'` for
 details. If you want to see which tag files YCM will read for a given buffer,
 run `:echo tagfiles()` with the relevant buffer active. Note that that function
 will only list tag files that already exist.
@@ -322,7 +322,7 @@ Vim prevents remapping of the `<C-R>` key in all `<C-X>` completion modes
 (except the `<C-X><C-N>`/`<C-X><C-P>` mode which operates in the same mode as
 `<C-N>`/`<C-P>`) and YCM uses the `<C-X><C-U>` (`completefunc`) mode for
 completions. This means that adding `<C-R>` to any of the `g:ycm_key_list_*`
-options has no effect. You need to use another key.
+options have no effect. You need to use another key.
 
 ### YCM conflicts with UltiSnips TAB key usage
 
@@ -406,7 +406,7 @@ the list of flags you return from your `Settings` function in your
 
 See [issue #303][issue-303] for details.
 
-### When I start vim I get a runtime error saying `R6034 An application has made an attempt to load the C runtime library incorrectly.`
+### When I start Vim I get a runtime error saying `R6034 An application has made an attempt to load the C runtime library incorrectly.`
 
 [CMake and other things seem to screw up the PATH with their own msvcrXX.dll
 versions.][identify-R6034-cause] Add the following to the very top of your vimrc
@@ -434,7 +434,7 @@ EOF
 
 ### On Windows I get `E887: Sorry, this command is disabled, the Python's site module could not be loaded`
 
-If you are running vim on Windows with Python 2.7.11, this is likely caused by a
+If you are running Vim on Windows with Python 2.7.11, this is likely caused by a
 [bug][vim_win-python2.7.11-bug]. Follow this
 [workaround][vim_win-python2.7.11-bug_workaround] or use a different version
 (Python 2.7.12 does not suffer from the bug).
@@ -456,7 +456,7 @@ def Settings(**kwargs):
 See [the Python Semantic Completion section](https://github.com/ycm-core/YouCompleteMe/blob/master/README.md#python-semantic-completion) for
 more details.
 
-### I want to defer loading of YouCompleteMe until after Vim finishes booting
+### I want to defer the loading of YouCompleteMe until after Vim finishes booting
 
 In recent versions of Vim, you can install YCM in a folder under
 `~/.vim/pack/*/opt` and then load it once the user is idle via an autocommand:
@@ -484,7 +484,7 @@ Anaconda is often incompatible with the pre-built libclang used by YCM
 and therefore is not supported. The recommended way to solve this is to run
 `/path/to/real/python3 install.py` (for example `/usr/bin/python3 install.py`).
 
-If you want completion in Anaconda projects, point the `interpreter_path` option
+If you want completion in Anaconda projects, point to the `interpreter_path` option
 in your `.ycm_extra_conf.py` file to the path of your Anaconda Python e.g.
 
 ```python
@@ -511,7 +511,7 @@ autocmd CmdwinEnter * inoremap <expr><buffer> <TAB>
 
 ### Go completion: read-only files and directories in `third_party/ycmd/third_party/go/pkg`
 
-When YCM is installed with `--go-completion` flag, it invokes `go get golang.org/x/tools/gopls@v0.4.2`. By default, `go get` unsets the write bit from every tree elements in `$GOPATH/pkg`. See the details in [issue 3721][issue-3721] and [ycmd PR 1456][ycmd-pr-1456].
+When YCM is installed with `--go-completion` flag, it invokes `go get golang.org/x/tools/gopls@v0.4.2`. By default, `go get` unsets the write bit from every tree element in `$GOPATH/pkg`. See the details in [issue 3721][issue-3721] and [ycmd PR 1456][ycmd-pr-1456].
 
 To avoid it, if you use go version `>=1.14`, set the `GOFLAGS="$GOFLAGS -modcacherw"`. Here's a snippet for vim-plug:
 
@@ -521,7 +521,7 @@ Plug 'ycm-core/YouCompleteMe', { 'do': 'git submodule update --init --recursive 
 
 ### YCM crashes when using musl
 
-YCM bundles `clangd` for glibc systems, which gives the following error on musl based systems:
+YCM bundles `clangd` for glibc systems, which gives the following error on musl-based systems:
 ```
 libclang.so.11: mallinfo: symbol not found
 ```
@@ -562,12 +562,12 @@ Then install using the homebrew llvm `clang` and `clang++`:
 CC=$(brew --prefix)/bin/clang CXX=$(brew --prefix)/bin/clang++ ./install.py --clangd-completer --verbose
 ```
 
-### I'm using rust with YCM and this causes breaks incremental builds of my project!
+### I'm using rust with YCM and this causes breaks in incremental builds of my project!
 
 TL;DR - set `g:ycm_rust_toolchain_root` to point at your rust toolchain, and
 ensure that it includes a compatible version of `rust-analyzer`. 
 
-The reason for this is... reasons. We're not going to go into them because they
+The reason for this is... *reasons*. We're not going to go into them because they
 are tedious and annoying.
 
 See https://github.com/ycm-core/YouCompleteMe/issues/4012 for some more info.
