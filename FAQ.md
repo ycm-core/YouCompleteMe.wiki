@@ -36,6 +36,7 @@
  * [YCM crashes when using musl](#ycm-crashes-when-using-musl)
  * [I get "Unknown compiler - C  17 filesystem library missing" on macOS](#i-get-unknown-compiler---c17-filesystem-library-missing-on-macos)
  * [I'm using rust with YCM and this causes breaks incremental builds of my project!](#im-using-rust-with-ycm-and-this-causes-breaks-incremental-builds-of-my-project)
+ * [How do I set the various options for my java project using jdt.ls](#how-do-i-set-java-options)
 
 <!-- Added by: ben, at: Sun 13 Mar 2022 19:13:01 GMT -->
 
@@ -571,6 +572,27 @@ The reason for this is... *reasons*. We're not going to go into them because the
 are tedious and annoying.
 
 See https://github.com/ycm-core/YouCompleteMe/issues/4012 for some more info.
+
+### How do I set java options?
+
+AKA "How do I set the java home directory for gradle?"
+AKA "What do I do if I get a gradle error 'failed to find tools.jar'?"
+
+The eclipse.jdt.ls project provides the list of options in the form of this page: https://github.com/eclipse-jdtls/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
+
+Essentially you reverse-engineer that graph of objects into a string like `java.import.gradle.java.home` and set the values as follows:
+
+```python
+def Settings(**kwargs):
+    if kwargs['language'] == 'java':
+        return {
+            'ls': {
+                'java.import.gradle.java.home': '/etc/alternatives/java_sdk_11',
+            }
+        }
+```
+
+Repeat for any of the other Preferences. The rule is basically that the `ls` dictionary is the `settings` object in `InitializationOptions` and each `.`-separated word is one of the members.
 
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
