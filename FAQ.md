@@ -575,8 +575,7 @@ See https://github.com/ycm-core/YouCompleteMe/issues/4012 for some more info.
 
 ### How do I set java options?
 
-AKA "How do I set the java home directory for gradle?"
-AKA "What do I do if I get a gradle error 'failed to find tools.jar'?"
+AKA "How do I set the java home directory (i.e. java version) used for gradle?"
 
 The eclipse.jdt.ls project provides the list of options in the form of this page: https://github.com/eclipse-jdtls/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
 
