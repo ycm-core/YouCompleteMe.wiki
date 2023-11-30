@@ -4,6 +4,8 @@ To address this, YCM can be configured to pass the contents of the `rust-project
 
 The configuration can be implemented through a the `ycm_extra_conf.py` Python script. This script includes functions to determine the Rust system root and check if the current directory is a Cargo package. If it is not part of a Cargo package, the script configures the language server to treat the current file as a standalone package. This assumes that `rustc` and `cargo` are installed and accessible in the `PATH`.
 
+See the [Non-Cargo Based Projects](https://rust-analyzer.github.io/manual.html#non-cargo-based-projects) documentation for more information.
+
 ```python
 # Configuration script for rust-analyzer to work with standalone files
 import subprocess
