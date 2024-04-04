@@ -600,7 +600,7 @@ def Settings(**kwargs):
     if kwargs['language'] == 'java':
         return {
             'ls': { 'settings': {
-                'java': { 'import': 'gradle' { 'java': { 'home': '/etc/alternatives/java_sdk_11', } } }
+                'java': { 'import': { 'gradle' { 'java': { 'home': '/etc/alternatives/java_sdk_11' } } } }
             } }
         }
 ```
