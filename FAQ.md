@@ -585,13 +585,27 @@ Essentially you reverse-engineer that graph of objects into a string like `java.
 def Settings(**kwargs):
     if kwargs['language'] == 'java':
         return {
-            'ls': {
+            'ls': { 'settings': {
                 'java.import.gradle.java.home': '/etc/alternatives/java_sdk_11',
-            }
+            } }
         }
 ```
 
-Repeat for any of the other Preferences. The rule is basically that the `ls` dictionary is the `settings` object in `InitializationOptions` and each `.`-separated word is one of the members.
+Repeat for any of the other Preferences. The rule is basically that the `ls` dictionary is merged with the 'initializationOptions', and anything under 'settings' is read either as a dotted name, or as a fully qualified object. `settings` must be a dict (despite what the documentation says).
+
+So the above is equivalent to:
+
+```python
+def Settings(**kwargs):
+    if kwargs['language'] == 'java':
+        return {
+            'ls': { 'settings': {
+                'java': { 'import': 'gradle' { 'java': { 'home': '/etc/alternatives/java_sdk_11', } } }
+            } }
+        }
+```
+
+The later is preferred, as that's actually what JDT.LS  documents, but the former is a lot easier to write and maintain.
 
 [ycmd]: https://github.com/Valloric/ycmd
 [clang-download]: http://llvm.org/releases/download.html
