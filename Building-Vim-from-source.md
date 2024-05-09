@@ -12,7 +12,7 @@ python3-dev ruby-dev lua5.2 liblua5.2-dev libperl-dev git
 ```
 
 On Ubuntu 16.04, `liblua5.2-dev` is the lua dev package name not `lua5.2-dev`.
-You can get the name of the package by useing the command `dpkg -l | grep lua` to check in your system.
+You can get the name of the package by using the command `dpkg -l | grep lua` to check in your system.
 
 _(If you know what languages you'll be using, feel free to leave out_
 _packages you won't need, e.g. Python2 `python-dev` or Ruby `ruby-dev`._
