@@ -12,6 +12,7 @@ python3-dev ruby-dev lua5.2 liblua5.2-dev libperl-dev git
 ```
 
 On Ubuntu 16.04, `liblua5.2-dev` is the lua dev package name not `lua5.2-dev`.
+You can get the name of the package by useing the command `dpkg -l | grep lua` to check in your system.
 
 _(If you know what languages you'll be using, feel free to leave out_
 _packages you won't need, e.g. Python2 `python-dev` or Ruby `ruby-dev`._
@@ -88,7 +89,7 @@ cd vim
 
 
 
-make VIMRUNTIMEDIR=/usr/local/share/vim/vim82
+make VIMRUNTIMEDIR=/usr/local/share/vim/vim91
 ```
 
 On CentOS7(x86_64), change `--with-python-config-dir=/usr/lib/python2.7/config` to `--with-python-config-dir=/lib64/python2.7/config`.
