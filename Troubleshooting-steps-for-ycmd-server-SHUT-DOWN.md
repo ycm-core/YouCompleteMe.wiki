@@ -57,7 +57,7 @@ Do this:
 $ cd /path/to/YouCompleteMe/third_party/ycmd/
 $ cat PYTHON_USED_DURING_BUILDING
 /some/path/to/python3
-$ cp ycmd/default_settings.json .
+$ cp ycmd/default_settings.json .  # Required because starting the server deletes the file
 $ /some/path/to/python3 ycmd --options_file=default_settings.json
 serving on http://localhost:<some port>
 ```
