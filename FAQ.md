@@ -132,10 +132,12 @@ like `build` under your project root, you could put something like this in a
 `.ycm_extra_conf.py` file in your project root:
 
 ```python
-DIR_OF_THIS_SCRIPT = p.abspath( p.dirname( __file__ ) )
+import os
+
+DIR_OF_THIS_SCRIPT = os.path.abspath( os.path.dirname( __file__ ) )
 
 def Settings( **kwargs ):
-  if language == 'cfamily':
+  if kwargs['language'] == 'cfamily':
     cmake_commands = os.path.join( DIR_OF_THIS_SCRIPT, 'build', 'compile_commands.json')
     if os.path.exists( cmake_commands ):
       return {
