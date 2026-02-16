@@ -97,6 +97,9 @@ The version can be found in the file `src/version.h` as below:
 #define VIM_VERSION_MAJOR               9
 #define VIM_VERSION_MINOR               1
 ```
+
+See [these compile instructions](https://gist.github.com/Konfekt/d487ad78697f334eb8dfaa252fc6fa85) for dynamic language bindings, helpful, say, when using [Vim environments](https://github.com/Coacher/vim-virtualenv/issues/21).
+
 On CentOS7(x86_64), change `--with-python-config-dir=/usr/lib/python2.7/config` to `--with-python-config-dir=/lib64/python2.7/config`.
 
 If you want to be able to easily uninstall vim use `checkinstall`.
